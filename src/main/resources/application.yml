@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: GamePortalGame
+  datasource:
+    url: jdbc:postgresql://localhost:54321/postgres
+    username: user
+    password: admin
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true

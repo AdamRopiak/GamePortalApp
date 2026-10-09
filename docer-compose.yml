@@ -1,0 +1,13 @@
+services:
+  gameapdb:
+    image: postgres:15
+    container_name: gameappdb
+    restart: always
+    ports:
+      - "54321:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+    volumes:
+     - ./db/init.sql:/docker-entrypoint-initdb.d/initdb.sql
