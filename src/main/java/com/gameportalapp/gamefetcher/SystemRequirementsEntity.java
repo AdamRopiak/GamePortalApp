@@ -1,0 +1,13 @@
+package com.gameportalapp.gamefetcher;
+
+import jakarta.persistence.Embeddable;
+
+@Embeddable
+public class SystemRequirementsEntity {
+
+    private String os;
+    private String processor;
+    private String memory;
+    private String graphics;
+    private String storage;
+}

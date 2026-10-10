@@ -18,7 +18,7 @@ public record GameFetcherDetailsDto(
         String release_date,
         String profile_url,
         SystemRequirmentsDto minimum_system_requirements,
-        List<ScrenShotsDto> screenshots
+        List<ScreenShotsDto> screenshots
 
 ) {
 }
