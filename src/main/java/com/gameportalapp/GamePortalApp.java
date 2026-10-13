@@ -2,8 +2,9 @@ package com.gameportalapp;
 
 import com.gameportalapp.gamefetcher.GameFetcherBasicInfoService;
 import com.gameportalapp.gamefetcher.GameFetcherDetailsInfoService;
+import com.gameportalapp.gamefetcher.GameFetcherService;
 import com.gameportalapp.gamefetcher.dto.GameFetcherBasicDto;
-import com.gameportalapp.gamefetcher.dto.GameFetcherDetailsDto;
+import com.gameportalapp.gamefetcher.dto.GameFetcherDetailsResponseDto;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
@@ -21,6 +22,9 @@ public class GamePortalApp {
 	@Autowired
 	GameFetcherDetailsInfoService gameFetcherDetailsInfoService;
 
+	@Autowired
+	GameFetcherService gameFetcherService;
+
 	public static void main(String[] args) {
 		SpringApplication.run(GamePortalApp.class, args);
 	}
@@ -32,9 +36,6 @@ public class GamePortalApp {
 			log.info("Result:");
 			log.info(random);
 		}
-		GameFetcherDetailsDto gameFetcherDetailsDto = gameFetcherDetailsInfoService.fetchGameInfoFromRemote(1238L);
-		log.info("Single Game Details:");
-		log.info(gameFetcherDetailsDto);
 
 	}
 

@@ -2,12 +2,16 @@ package com.gameportalapp.gamefetcher.dto;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Builder;
 
+@Builder
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record GameFetcherBasicDto(
-        int id,
+        long id,
         String title,
-        String game_url
+        @JsonProperty("game_url")
+        String gameUrl
 
 ) {
 }

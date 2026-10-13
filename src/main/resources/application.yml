@@ -10,5 +10,5 @@ spring:
       maximum-pool-size: 5
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create
     show-sql: true

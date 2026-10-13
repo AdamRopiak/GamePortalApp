@@ -2,11 +2,16 @@ package com.gameportalapp.gamefetcher;
 
 import com.gameportalapp.gamefetcher.dto.ScreenShotsDto;
 import jakarta.persistence.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "games")
 class GameEntity {
@@ -14,9 +19,12 @@ class GameEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="game_id", unique=true, nullable=false)
-    private String gameId;
+    private Long gameId;
 
     @Column(unique=true, nullable=false)
+    private Long exteralGameId;
+
+    @Column(name="profileUrl")
     private String profileUrl;
 
     @Column(name="game_name")
@@ -25,13 +33,13 @@ class GameEntity {
     @Column(name = "thumbnail")
     private String thumbnail;
 
-    @Column(name="short_description")
+    @Column(name="shortDescription", columnDefinition = "TEXT")
     private String shortDescription;
 
     @Column(name="description", columnDefinition = "TEXT")
     private String description;
 
-    @Column(name="game_url")
+    @Column(name="gameUrl")
     private String gameUrl;
 
     @Column(name="genre")
@@ -43,11 +51,10 @@ class GameEntity {
     @Column(name="developer")
     private String developer;
 
-    @Column(name="release_date")
+    @Column(name="releaseDate")
     private LocalDate releaseDate;
 
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Column(name="screen_shots")
     private List<ScreenShotsEntity> screenShots = new ArrayList<>();
 
     @Embedded
