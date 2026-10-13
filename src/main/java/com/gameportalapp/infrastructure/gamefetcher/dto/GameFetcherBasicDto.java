@@ -1,4 +1,4 @@
-package com.gameportalapp.gamefetcher.dto;
+package com.gameportalapp.infrastructure.gamefetcher.dto;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

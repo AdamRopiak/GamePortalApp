@@ -1,6 +1,6 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.gamefetcher.dto.GameFetcherDetailsResponseDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +15,7 @@ import java.util.List;
 @Configuration
 @AllArgsConstructor
 @Log4j2
-public class GameFetcherDetailsInfoService {
+class GameFetcherDetailsInfoService {
 
     private final WebClient webClient;
 

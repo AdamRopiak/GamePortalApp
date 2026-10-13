@@ -1,4 +1,4 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -8,7 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name="screen_shots")
-public class ScreenShotsEntity {
+class ScreenShotsEntity {
 
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)

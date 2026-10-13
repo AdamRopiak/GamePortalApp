@@ -1,11 +1,9 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
-import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Set;
 
 @Repository

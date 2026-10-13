@@ -1,8 +1,6 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.gamefetcher.dto.ScreenShotsDto;
 import jakarta.persistence.*;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 

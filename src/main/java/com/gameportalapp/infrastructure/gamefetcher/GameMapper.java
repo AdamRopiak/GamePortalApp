@@ -1,7 +1,7 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.gamefetcher.dto.GameFetcherDetailsResponseDto;
-import com.gameportalapp.gamefetcher.dto.SavedGamesResponseDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsResponseDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
 
 import java.util.List;
 

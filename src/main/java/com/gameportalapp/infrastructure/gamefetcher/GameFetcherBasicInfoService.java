@@ -1,17 +1,16 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.gamefetcher.dto.GameFetcherBasicDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicDto;
 import lombok.AllArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.List;
 
 @Component
 @AllArgsConstructor
-public class GameFetcherBasicInfoService {
+class GameFetcherBasicInfoService {
 
     private final WebClient webClient;
 

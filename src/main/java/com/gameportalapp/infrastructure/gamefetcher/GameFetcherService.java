@@ -1,9 +1,8 @@
-package com.gameportalapp.gamefetcher;
+package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.gamefetcher.dto.GameFetcherBasicDto;
-import com.gameportalapp.gamefetcher.dto.GameFetcherDetailsResponseDto;
-import com.gameportalapp.gamefetcher.dto.GameFetcherResponseDto;
-import com.gameportalapp.gamefetcher.dto.SavedGamesResponseDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsResponseDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
