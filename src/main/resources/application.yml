@@ -12,3 +12,8 @@ spring:
     hibernate:
       ddl-auto: create
     show-sql: true
+  game:
+    fetcher:
+      scheduler:
+        delay: PT24H
+        enabled: true
