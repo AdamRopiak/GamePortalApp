@@ -20,7 +20,7 @@ class GameEntity {
     private Long gameId;
 
     @Column(unique=true, nullable=false)
-    private Long exteralGameId;
+    private Long externalGameId;
 
     @Column(name="profileUrl")
     private String profileUrl;

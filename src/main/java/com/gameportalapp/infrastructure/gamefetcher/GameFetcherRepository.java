@@ -9,8 +9,8 @@ import java.util.Set;
 @Repository
 public interface GameFetcherRepository extends CrudRepository<GameEntity, Long> {
 
-    @Query("SELECT g.profileUrl FROM GameEntity g")
-    Set<String> findAllProfileUrls();
+    @Query("SELECT g.externalGameId FROM GameEntity g")
+    Set<Long> findAllExternalIds();
 
 
 }

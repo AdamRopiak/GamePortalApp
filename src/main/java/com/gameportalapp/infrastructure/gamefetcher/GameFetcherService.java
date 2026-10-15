@@ -21,11 +21,11 @@ public class GameFetcherService {
 
         List<GameFetcherBasicDto> gameFetcherBasicDtos = gameFetcherBasicInfoService.fetchGamesFromRemote();
 
-        Set<String> allProfileUrls = gameFetcherRepository.findAllProfileUrls();
+        Set<Long> externalIds = gameFetcherRepository.findAllExternalIds();
 
         List<Long> gameIdsList = gameFetcherBasicDtos.stream()
                 .map(GameFetcherBasicDto::id)
-                .filter(id -> !allProfileUrls.contains(id))
+                .filter(id -> !externalIds.contains(id))
                 .toList();
 
         if(gameIdsList.isEmpty()){
@@ -46,14 +46,6 @@ public class GameFetcherService {
                 .map(GameMapper::mapFromEntityToResponseDto)
                 .toList();
 
-    }
-
-    private void saveGamesToDatabase(List<GameFetcherDetailsResponseDto> gamesToSave){
-        List<GameEntity> gameToSave = gamesToSave.stream()
-                .map(GameMapper::mapFromGameFetcherDetailsDtoToGameEntity)
-                .toList();
-
-        gameFetcherRepository.saveAll(gameToSave);
     }
 
 }

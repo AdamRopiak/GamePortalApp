@@ -9,7 +9,7 @@ public class GameMapper {
 
     static GameEntity mapFromGameFetcherDetailsDtoToGameEntity(GameFetcherDetailsResponseDto gameFetcherDetailsResponseDto){
         GameEntity game = new GameEntity();
-                game.setExteralGameId(gameFetcherDetailsResponseDto.id());
+                game.setExternalGameId(gameFetcherDetailsResponseDto.id());
                 game.setProfileUrl(gameFetcherDetailsResponseDto.profileUrl());
                 game.setGameName(gameFetcherDetailsResponseDto.title());
                 game.setThumbnail(gameFetcherDetailsResponseDto.thumbnail());
