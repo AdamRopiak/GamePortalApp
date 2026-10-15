@@ -4,7 +4,7 @@ import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicDto;
 import lombok.AllArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
@@ -12,21 +12,13 @@ import java.util.List;
 @AllArgsConstructor
 class GameFetcherBasicInfoService {
 
-    private final WebClient webClient;
+    private final RestClient restClient;
 
     public List<GameFetcherBasicDto> fetchGamesFromRemote(){
-        return webClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .scheme("http")
-                        .host("www.mmobomb.com")
-                        .port(80)
-                        .path("api1/games")
-                        .build())
+        return restClient.get()
+                .uri("/games")
                 .retrieve()
-                .bodyToMono(new ParameterizedTypeReference<List<GameFetcherBasicDto>>(){})
-                .block();
+                .body(new ParameterizedTypeReference<List<GameFetcherBasicDto>>() {
+                });
     }
-
-
-
 }

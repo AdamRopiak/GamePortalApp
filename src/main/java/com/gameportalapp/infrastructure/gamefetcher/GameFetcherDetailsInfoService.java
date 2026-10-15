@@ -4,12 +4,9 @@ import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsRespon
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
+import org.springframework.web.client.RestClient;
 
-import java.time.Duration;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
@@ -17,38 +14,30 @@ import java.util.List;
 @Log4j2
 class GameFetcherDetailsInfoService {
 
-    private final WebClient webClient;
+    private final RestClient restClient;
 
     public List<GameFetcherDetailsResponseDto> fetchGameDetailsInfo(List<Long> gameIds) {
-            if(gameIds.isEmpty()) {
-                return Collections.emptyList();
-            }
+        List<GameFetcherDetailsResponseDto> results = new ArrayList<>();
 
-        List<GameFetcherDetailsResponseDto> results = Flux.fromIterable(gameIds)
-                .delayElements(Duration.ofMillis(150))
-                .flatMap(this::fetchSingleGameInfoFromRemote)
-                .collectList()
-                .block();
+        for (Long id : gameIds) {
+            try {
+                GameFetcherDetailsResponseDto details = restClient.get()
+                        .uri("/game?id={id}", id)
+                        .retrieve()
+                        .body(GameFetcherDetailsResponseDto.class);
+                if (details != null) {
+                    results.add(details);
+                }
+                Thread.sleep(150);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                log.error("Wątek pobierający dane gier został przerwany", e);
+                break;
+            } catch (Exception e) {
+                log.error("Nie udało się pobrać szczegółów dla gry o ID: {}", id, e);
+            }
+        }
 
         return results;
-    }
-
-
-    Mono<GameFetcherDetailsResponseDto> fetchSingleGameInfoFromRemote(Long id) {
-        return webClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .scheme("http")
-                        .host("www.mmobomb.com")
-                        .port(80)
-                        .path("api1/game")
-                        .queryParam("id", id)
-                        .build())
-                .retrieve()
-                .bodyToMono(GameFetcherDetailsResponseDto.class)
-                .onErrorResume(error ->{
-                    log.error("Error during fetch data for game with id: " + id);
-                    log.error(error.getMessage());
-                    return Mono.empty();
-                });
     }
 }
