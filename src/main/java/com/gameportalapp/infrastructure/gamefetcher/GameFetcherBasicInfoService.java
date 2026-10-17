@@ -10,10 +10,11 @@ import java.util.List;
 
 @Component
 @AllArgsConstructor
-class GameFetcherBasicInfoService {
+class GameFetcherBasicInfoService implements GameFetcherBasicInfoInterface {
 
     private final RestClient restClient;
 
+    @Override
     public List<GameFetcherBasicDto> fetchGamesFromRemote(){
         return restClient.get()
                 .uri("/games")

@@ -12,10 +12,11 @@ import java.util.List;
 @Configuration
 @AllArgsConstructor
 @Log4j2
-class GameFetcherDetailsInfoService {
+class GameFetcherDetailsInfoService implements  GameFetcherDetailsInterface {
 
     private final RestClient restClient;
 
+    @Override
     public List<GameFetcherDetailsResponseDto> fetchGameDetailsInfo(List<Long> gameIds) {
         List<GameFetcherDetailsResponseDto> results = new ArrayList<>();
 
