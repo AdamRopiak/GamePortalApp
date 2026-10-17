@@ -1,6 +1,6 @@
 package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicResponseDto;
 import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsResponseDto;
 import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
 import lombok.AllArgsConstructor;
@@ -19,12 +19,12 @@ public class GameFetcherService {
 
     public List<SavedGamesResponseDto> fetchGameListAndSaveInDatabase(){
 
-        List<GameFetcherBasicDto> gameFetcherBasicDtos = gameFetcherBasicInfoService.fetchGamesFromRemote();
+        List<GameFetcherBasicResponseDto> gameFetcherBasicResponseDtos = gameFetcherBasicInfoService.fetchGamesFromRemote();
 
         Set<Long> externalIds = gameFetcherRepository.findAllExternalIds();
 
-        List<Long> gameIdsList = gameFetcherBasicDtos.stream()
-                .map(GameFetcherBasicDto::id)
+        List<Long> gameIdsList = gameFetcherBasicResponseDtos.stream()
+                .map(GameFetcherBasicResponseDto::id)
                 .filter(id -> !externalIds.contains(id))
                 .toList();
 

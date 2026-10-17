@@ -7,7 +7,7 @@ import lombok.Builder;
 
 @Builder
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record GameFetcherBasicDto(
+public record GameFetcherBasicResponseDto(
         long id,
         String title,
         @JsonProperty("game_url")
