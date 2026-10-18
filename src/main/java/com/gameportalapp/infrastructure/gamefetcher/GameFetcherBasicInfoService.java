@@ -1,6 +1,6 @@
 package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicResponseDto;
 import lombok.AllArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
@@ -15,11 +15,11 @@ class GameFetcherBasicInfoService implements GameFetcherBasicInfoInterface {
     private final RestClient restClient;
 
     @Override
-    public List<GameFetcherBasicDto> fetchGamesFromRemote(){
+    public List<GameFetcherBasicResponseDto> fetchGamesFromRemote(){
         return restClient.get()
                 .uri("/games")
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<GameFetcherBasicDto>>() {
+                .body(new ParameterizedTypeReference<List<GameFetcherBasicResponseDto>>() {
                 });
     }
 }

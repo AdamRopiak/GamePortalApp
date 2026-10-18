@@ -1,6 +1,6 @@
 package com.gameportalapp.infrastructure.gamefetcher;
 
-import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicDto;
+import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicResponseDto;
 import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsResponseDto;
 import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
 import lombok.AllArgsConstructor;
@@ -13,18 +13,18 @@ import java.util.Set;
 @AllArgsConstructor
 public class GameFetcherService {
 
-    private final GameFetcherDetailsInfoService gameFetcherDetailsInfoService;
-    private final GameFetcherBasicInfoService gameFetcherBasicInfoService;
+    private final GameFetcherDetailsInterface gameFetcherDetailsInfo;
+    private final GameFetcherBasicInfoInterface gameFetcherBasicInfo;
     private final GameFetcherRepository gameFetcherRepository;
 
     public List<SavedGamesResponseDto> fetchGameListAndSaveInDatabase(){
 
-        List<GameFetcherBasicDto> gameFetcherBasicDtos = gameFetcherBasicInfoService.fetchGamesFromRemote();
+        List<GameFetcherBasicResponseDto> gameFetcherBasicResponseDtos = gameFetcherBasicInfo.fetchGamesFromRemote();
 
         Set<Long> externalIds = gameFetcherRepository.findAllExternalIds();
 
-        List<Long> gameIdsList = gameFetcherBasicDtos.stream()
-                .map(GameFetcherBasicDto::id)
+        List<Long> gameIdsList = gameFetcherBasicResponseDtos.stream()
+                .map(GameFetcherBasicResponseDto::id)
                 .filter(id -> !externalIds.contains(id))
                 .toList();
 
@@ -32,7 +32,7 @@ public class GameFetcherService {
             return List.of();
         }
 
-        List<GameFetcherDetailsResponseDto> gameFetcherDetailsResponseDtos = gameFetcherDetailsInfoService.fetchGameDetailsInfo(gameIdsList);
+        List<GameFetcherDetailsResponseDto> gameFetcherDetailsResponseDtos = gameFetcherDetailsInfo.fetchGameDetailsInfo(gameIdsList);
 
 
         List<GameEntity> gamesToSave = gameFetcherDetailsResponseDtos.stream()
