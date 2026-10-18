@@ -8,12 +8,17 @@ public class InMemoryGameFetcherDetailsInfoService implements GameFetcherDetails
 
     private final List<GameFetcherDetailsResponseDto> mockedDetailsInfo;
 
+    InMemoryGameFetcherDetailsInfoService() {
+        this.mockedDetailsInfo = List.of();
+    }
     InMemoryGameFetcherDetailsInfoService(List<GameFetcherDetailsResponseDto> mockedDetailsInfo) {
         this.mockedDetailsInfo = mockedDetailsInfo;
     }
 
     @Override
     public List<GameFetcherDetailsResponseDto> fetchGameDetailsInfo(List<Long> gameIds) {
-        return List.of();
+        return mockedDetailsInfo.stream()
+                .filter(dto -> gameIds.contains(dto.id()))
+                .toList();
     }
 }

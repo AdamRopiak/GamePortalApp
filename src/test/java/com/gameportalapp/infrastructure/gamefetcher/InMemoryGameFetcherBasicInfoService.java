@@ -8,6 +8,10 @@ public class InMemoryGameFetcherBasicInfoService implements GameFetcherBasicInfo
 
     private final List<GameFetcherBasicResponseDto> mockedBasicInfo;
 
+    InMemoryGameFetcherBasicInfoService() {
+        this.mockedBasicInfo = List.of();
+    }
+
     InMemoryGameFetcherBasicInfoService(List<GameFetcherBasicResponseDto> mockedBasicInfo){
         this.mockedBasicInfo = mockedBasicInfo;
     }

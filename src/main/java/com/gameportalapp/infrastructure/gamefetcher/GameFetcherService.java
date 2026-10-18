@@ -13,13 +13,13 @@ import java.util.Set;
 @AllArgsConstructor
 public class GameFetcherService {
 
-    private final GameFetcherDetailsInfoService gameFetcherDetailsInfoService;
-    private final GameFetcherBasicInfoService gameFetcherBasicInfoService;
+    private final GameFetcherDetailsInterface gameFetcherDetailsInfo;
+    private final GameFetcherBasicInfoInterface gameFetcherBasicInfo;
     private final GameFetcherRepository gameFetcherRepository;
 
     public List<SavedGamesResponseDto> fetchGameListAndSaveInDatabase(){
 
-        List<GameFetcherBasicResponseDto> gameFetcherBasicResponseDtos = gameFetcherBasicInfoService.fetchGamesFromRemote();
+        List<GameFetcherBasicResponseDto> gameFetcherBasicResponseDtos = gameFetcherBasicInfo.fetchGamesFromRemote();
 
         Set<Long> externalIds = gameFetcherRepository.findAllExternalIds();
 
@@ -32,7 +32,7 @@ public class GameFetcherService {
             return List.of();
         }
 
-        List<GameFetcherDetailsResponseDto> gameFetcherDetailsResponseDtos = gameFetcherDetailsInfoService.fetchGameDetailsInfo(gameIdsList);
+        List<GameFetcherDetailsResponseDto> gameFetcherDetailsResponseDtos = gameFetcherDetailsInfo.fetchGameDetailsInfo(gameIdsList);
 
 
         List<GameEntity> gamesToSave = gameFetcherDetailsResponseDtos.stream()

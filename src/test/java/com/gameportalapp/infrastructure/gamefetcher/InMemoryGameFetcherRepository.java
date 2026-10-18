@@ -1,13 +1,13 @@
 package com.gameportalapp.infrastructure.gamefetcher;
 
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class InMemoryGameFetcherRepository implements GameFetcherRepository {
 
     Map<Long, GameEntity> db = new ConcurrentHashMap<>();
+    AtomicInteger index = new AtomicInteger(0);
 
     @Override
     public Set<Long> findAllExternalIds() {
@@ -16,12 +16,19 @@ public class InMemoryGameFetcherRepository implements GameFetcherRepository {
 
     @Override
     public <S extends GameEntity> S save(S entity) {
-        return null;
+        long id = index.getAndIncrement();
+        db.put(entity.getGameId(), entity);
+        return entity ;
     }
-
     @Override
     public <S extends GameEntity> Iterable<S> saveAll(Iterable<S> entities) {
-        return null;
+        List<S> savedList = new ArrayList<>();
+        for(S entity : entities) {
+            long id = index.getAndIncrement();
+            db.put(id, entity);
+            savedList.add(entity);
+        }
+        return savedList;
     }
 
     @Override
