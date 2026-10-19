@@ -1,0 +1,40 @@
+package com.gameportalapp.domain.game;
+
+import com.gameportalapp.domain.game.dto.*;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
+
+class GameApplicationFacadeTest {
+    SystemRequirmentsDto systemRequirments = new SystemRequirmentsDto("Windows", "I3", "16GB", "GTX 5060", "150GB");
+    List<ScreenShotRequestDto> screenShots = List.of(
+            new ScreenShotRequestDto("www.screen1.com"),
+            new ScreenShotRequestDto("www.screen2.com"),
+            new ScreenShotRequestDto("www.screen3.com"));
+
+    GameApplicationFacade gameApplicationFacade = GameAppliationFacadeConfiguration.createGameApplicationFacade(
+            new InMemoryGameApplicationRepository()
+    );
+
+
+    @Test
+    void should_save_game_in_database(){
+        SaveGameRequestDto saveGameRequestDto = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDto);
+
+        assertThat(saveGameResponseDto).isNotNull();
+        assertThat(saveGameResponseDto.title()).isEqualTo("Witcher 3");
+        assertThat(saveGameResponseDto.id()).isEqualTo(1L);
+
+
+    }
+
+}

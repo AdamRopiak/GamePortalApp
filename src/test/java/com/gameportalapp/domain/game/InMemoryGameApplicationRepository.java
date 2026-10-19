@@ -1,0 +1,17 @@
+package com.gameportalapp.domain.game;
+
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class InMemoryGameApplicationRepository implements GameApplicationRepository {
+    ConcurrentHashMap<Long, Game> db = new ConcurrentHashMap<>();
+    AtomicInteger index = new AtomicInteger(1);
+
+    @Override
+    public Game save(Game game) {
+        long index = this.index.getAndIncrement();
+        game.setGameId(index);
+        db.put(index, game);
+        return game;
+    }
+}

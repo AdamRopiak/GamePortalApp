@@ -1,0 +1,13 @@
+package com.gameportalapp.domain.game;
+
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.Repository;
+
+import java.util.List;
+
+public interface GameApplicationRepository extends Repository<Game, Long> {
+
+
+    Game save(Game game);
+}
