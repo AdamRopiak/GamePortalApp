@@ -35,8 +35,21 @@ class GameApplicationFacadeTest {
         assertThat(saveGameResponseDto).isNotNull();
         assertThat(saveGameResponseDto.title()).isEqualTo("Witcher 3");
         assertThat(saveGameResponseDto.id()).isEqualTo(1L);
+    }
 
-
+    @Test
+    void should_return_true_if_game_exists_in_database(){
+        //given
+        SaveGameRequestDto saveGameRequestDto = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDto);
+        //when
+        boolean byId = gameApplicationFacade.exitsById(saveGameResponseDto.id());
+        //then
+        assertThat(byId).isTrue();
     }
 
 }
