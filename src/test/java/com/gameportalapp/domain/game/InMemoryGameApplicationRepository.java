@@ -1,5 +1,6 @@
 package com.gameportalapp.domain.game;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -19,5 +20,12 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
     @Override
     public boolean existsById(Long id) {
         return db.values().stream().anyMatch(g -> g.getGameId() == id);
+    }
+
+    @Override
+    public List<Game> findAll() {
+        return db.values()
+                .stream()
+                .toList();
     }
 }

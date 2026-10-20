@@ -1,8 +1,11 @@
 package com.gameportalapp.domain.game;
 
+import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
 import lombok.AllArgsConstructor;
+
+import java.util.List;
 
 @AllArgsConstructor
 public class GameApplicationFacade {
@@ -18,7 +21,13 @@ public class GameApplicationFacade {
         return GameMapper.mapFromGameToSaveGameResponseDto(save);
     }
 
+    List<ListOfGamesInfoDto> findAllGames(){
+        return gameApplicationRepository.findAll()
+                .stream()
+                .map(GameMapper::mapFromGameToListOfGamesInfoDto)
+                .toList();
 
+    }
     public boolean exitsById(Long id) {
         return gameApplicationRepository.existsById(id);
     }

@@ -1,5 +1,6 @@
 package com.gameportalapp.domain.game;
 
+import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
 import com.gameportalapp.domain.game.dto.ScreenShotRequestDto;
@@ -33,6 +34,15 @@ public class GameMapper {
                 game.getGameId(),
                 game.getGameName(),
                 game.getGameUrl());
+    }
+
+    public static ListOfGamesInfoDto mapFromGameToListOfGamesInfoDto(Game game){
+        return ListOfGamesInfoDto.builder()
+                .thumbnail(game.getThumbnail())
+                .title(game.getGameName())
+                .shortDescription(game.getShortDescription())
+                .build();
+
     }
 
     private static SystemRequirementsEntity mapFromSaveGameRequestDtoToSystemRequirements(SaveGameRequestDto saveGameRequestDto){
