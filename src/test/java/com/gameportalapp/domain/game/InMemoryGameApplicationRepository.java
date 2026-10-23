@@ -34,4 +34,9 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
         Game game = db.get(id);
         return Optional.ofNullable(game);
     }
+
+    @Override
+    public void deleteGameById(Long id) {
+        db.remove(id);
+    }
 }

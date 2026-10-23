@@ -16,4 +16,6 @@ public interface GameApplicationRepository extends Repository<Game, Long> {
     List<Game> findAll();
 
     Optional<Game> findByid(Long id);
+
+    void deleteGameById(Long id);
 }

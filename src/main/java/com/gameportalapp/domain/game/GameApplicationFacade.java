@@ -5,11 +5,12 @@ import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
 import lombok.AllArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 
 import java.util.List;
-import java.util.Optional;
 
 @AllArgsConstructor
+@Log4j2
 public class GameApplicationFacade {
 
     private final GameApplicationRepository gameApplicationRepository;
@@ -39,5 +40,13 @@ public class GameApplicationFacade {
                 .map(GameMapper::mapFromGameToGameDetialsResponseDto)
                 .orElseThrow(() -> new GameNotFoundException("Game with id: " +id+" not found"));
 
+    }
+
+    public void deleteGameById(Long id) {
+        if(!gameApplicationRepository.existsById(id)) {
+            throw new GameNotFoundException("Game with id: " +id+" not found");
+        }
+        log.info("Deleting Game with id: " +id);
+        gameApplicationRepository.deleteGameById(id);
     }
 }

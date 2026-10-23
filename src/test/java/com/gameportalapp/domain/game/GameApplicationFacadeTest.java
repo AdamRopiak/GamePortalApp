@@ -99,4 +99,29 @@ class GameApplicationFacadeTest {
         assertThat(throwable.getMessage()).isEqualTo("Game with id: 1 not found");
     }
 
+    @Test
+    void should_delete_game_by_id(){
+        //given
+        SaveGameRequestDto saveGameRequestDtoOne = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDtoOne);
+        //when
+        gameApplicationFacade.deleteGameById(saveGameResponseDto.id());
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames();
+        //then
+        assertThat(allGames.size()).isEqualTo(0);
+    }
+
+    @Test
+    void should_throw_exception_when_delete_game_by_id(){
+        //given && when
+        Throwable throwable = catchThrowable(() -> gameApplicationFacade.deleteGameById(1L));
+        //then
+        assertThat(throwable).isInstanceOf(GameNotFoundException.class);
+        assertThat(throwable.getMessage()).isEqualTo("Game with id: 1 not found");
+    }
+
 }
