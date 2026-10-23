@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.ThrowableAssert.catchThrowable;
 
 
 class GameApplicationFacadeTest {
@@ -70,6 +71,32 @@ class GameApplicationFacadeTest {
         //then
         assertThat(allGames.size()).isEqualTo(2);
 
+    }
+
+    @Test
+    void should_find_game_by_id(){
+        //given
+        SaveGameRequestDto saveGameRequestDtoOne = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDtoOne);
+        //when
+        GameDetailsResponseDto gameById = gameApplicationFacade.findGameById(saveGameResponseDto.id());
+        //then
+        assertThat(gameById.id()).isEqualTo(1L);
+        assertThat(gameById.title()).isEqualTo("Witcher 3");
+        assertThat(gameById.gameUrl()).isEqualTo("www.witcher.com");
+    }
+
+    @Test
+    void should_throw_exception_when_game_not_found(){
+        //given && when
+        Throwable throwable = catchThrowable(() -> gameApplicationFacade.findGameById(1L));
+        //then
+        assertThat(throwable).isInstanceOf(GameNotFoundException.class);
+        assertThat(throwable.getMessage()).isEqualTo("Game with id: 1 not found");
     }
 
 }

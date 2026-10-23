@@ -10,11 +10,11 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class GameFetcherServiceTest {
-    SystemRequirmentsDto systemRequirments = new SystemRequirmentsDto("Windows", "I3", "16GB", "GTX 5060", "150GB");
-    List<ScreenShotsDto> screenShots = List.of(
-            new ScreenShotsDto(1, "www.screen1.com"),
-            new ScreenShotsDto(2, "www.screen2.com"),
-            new ScreenShotsDto(3, "www.screen3.com"));
+    GameFetcherSystemRequirmentsDto systemRequirments = new GameFetcherSystemRequirmentsDto("Windows", "I3", "16GB", "GTX 5060", "150GB");
+    List<GameFetcherScreenShotsDto> screenShots = List.of(
+            new GameFetcherScreenShotsDto(1, "www.screen1.com"),
+            new GameFetcherScreenShotsDto(2, "www.screen2.com"),
+            new GameFetcherScreenShotsDto(3, "www.screen3.com"));
 
 
     @Test

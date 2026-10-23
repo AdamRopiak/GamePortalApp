@@ -1,5 +1,8 @@
 package com.gameportalapp.domain.game.dto;
 
+import lombok.Builder;
+
+@Builder
 public record SystemRequirmentsDto(
         String os,
         String processor,

@@ -28,4 +28,10 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
                 .stream()
                 .toList();
     }
+
+    @Override
+    public Optional<Game> findByid(Long id) {
+        Game game = db.get(id);
+        return Optional.ofNullable(game);
+    }
 }

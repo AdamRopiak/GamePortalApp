@@ -25,8 +25,8 @@ public record GameFetcherDetailsResponseDto(
         @JsonProperty("profile_url")
         String profileUrl,
         @JsonProperty("minimum_system_requirements")
-        SystemRequirmentsDto minimumSystemRequirements,
-        List<ScreenShotsDto> screenshots
+        GameFetcherSystemRequirmentsDto minimumSystemRequirements,
+        List<GameFetcherScreenShotsDto> screenshots
 
 ) {
 }

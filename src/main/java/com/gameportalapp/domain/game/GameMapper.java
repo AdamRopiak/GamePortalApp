@@ -1,9 +1,8 @@
 package com.gameportalapp.domain.game;
 
-import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
-import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
-import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
-import com.gameportalapp.domain.game.dto.ScreenShotRequestDto;
+
+
+import com.gameportalapp.domain.game.dto.*;
 
 import java.util.List;
 
@@ -45,6 +44,49 @@ public class GameMapper {
 
     }
 
+
+
+    public static GameDetailsResponseDto mapFromGameToGameDetialsResponseDto(Game game){
+        SystemRequirmentsDto systemRequirmentsDto = mapFromGameToGameDetailResponseDto(game);
+        List<ScreenShotsDto> screenShotsDtos = mapFromScreenshotstoScreenshotsDto(game.getScreenShots());
+
+        return GameDetailsResponseDto.builder()
+                .id(game.getGameId())
+                .title(game.getGameName())
+                .thumbnail(game.getThumbnail())
+                .shortDescription(game.getShortDescription())
+                .description(game.getDescription())
+                .gameUrl(game.getProfileUrl())
+                .genre(game.getGenre())
+                .platform(game.getPlatform())
+                .developer(game.getDeveloper())
+                .releaseDate(game.getReleaseDate())
+                .profileUrl(game.getProfileUrl())
+                .minimumSystemRequirements(systemRequirmentsDto)
+                .screenshots(screenShotsDtos)
+                .build();
+
+    }
+
+    private static SystemRequirmentsDto mapFromGameToGameDetailResponseDto(Game game) {
+        return SystemRequirmentsDto.builder()
+                .os(game.getSystemRequirements().getOs())
+                .processor(game.getSystemRequirements().getProcessor())
+                .memory(game.getSystemRequirements().getMemory())
+                .graphics(game.getSystemRequirements().getGraphics())
+                .storage(game.getSystemRequirements().getStorage())
+                .build();
+    }
+
+    private static List<ScreenShotsDto> mapFromScreenshotstoScreenshotsDto(List<ScreenShotsEntity> screenshots) {
+        if (screenshots == null) {
+            return List.of();
+        }
+        return screenshots.stream()
+                .map(screenshot -> new ScreenShotsDto(screenshot.getId(), screenshot.getScreenShotUrl()))
+                .toList();
+    }
+
     private static SystemRequirementsEntity mapFromSaveGameRequestDtoToSystemRequirements(SaveGameRequestDto saveGameRequestDto){
         SystemRequirementsEntity systemRequirements = new SystemRequirementsEntity(
                 saveGameRequestDto.systemRequirements().os(),
@@ -55,11 +97,10 @@ public class GameMapper {
         );
         return systemRequirements;
     }
-    private static List<ScreenShotsEntity> mapToScreenShotsEntities(List<ScreenShotRequestDto> dtos,Game parentGame){
+    private static List<ScreenShotsEntity> mapToScreenShotsEntities(List<ScreenShotRequestDto> dtos, Game parentGame){
         if (dtos == null) {
             return List.of();
         }
-
         return dtos.stream()
                 .map(dto -> new ScreenShotsEntity(
                         parentGame,
