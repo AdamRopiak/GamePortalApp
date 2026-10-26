@@ -51,14 +51,6 @@ public class GameApplicationFacade {
         gameApplicationRepository.deleteGameById(id);
     }
 
-    public SaveGameResponseDto updateGame(SaveGameRequestDto saveGameRequestDto) {
-        if(saveGameRequestDto == null){
-            return null;
-        }
-        Game game = gameApplicationRepository.updateGame(saveGameRequestDto);
-        return GameMapper.mapFromGameToSaveGameResponseDto(game);
-    }
-
     public SaveGameResponseDto partialyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
         Game game = gameApplicationRepository.findById(id)
                 .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));

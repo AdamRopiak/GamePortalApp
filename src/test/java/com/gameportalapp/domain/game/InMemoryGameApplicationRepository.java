@@ -46,9 +46,4 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
         db.remove(id);
     }
 
-    @Override
-    public Game updateGame(SaveGameRequestDto saveGameRequestDto) {
-
-        return null;
-    }
 }
