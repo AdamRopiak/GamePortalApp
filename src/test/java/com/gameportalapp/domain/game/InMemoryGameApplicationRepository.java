@@ -1,5 +1,7 @@
 package com.gameportalapp.domain.game;
 
+import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -11,9 +13,13 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
 
     @Override
     public Game save(Game game) {
-        long index = this.index.getAndIncrement();
-        game.setGameId(index);
-        db.put(index, game);
+        if (game.getGameId() == null) {
+            long index = this.index.getAndIncrement();
+            game.setGameId(index);
+            db.put(index, game);
+        }else {
+            db.put(game.getGameId(), game);
+        }
         return game;
     }
 
@@ -30,7 +36,7 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
     }
 
     @Override
-    public Optional<Game> findByid(Long id) {
+    public Optional<Game> findById(Long id) {
         Game game = db.get(id);
         return Optional.ofNullable(game);
     }
@@ -38,5 +44,11 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
     @Override
     public void deleteGameById(Long id) {
         db.remove(id);
+    }
+
+    @Override
+    public Game updateGame(SaveGameRequestDto saveGameRequestDto) {
+
+        return null;
     }
 }

@@ -1,6 +1,7 @@
 package com.gameportalapp.domain.game;
 
 
+import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import org.springframework.data.repository.Repository;
 
 import java.util.List;
@@ -15,7 +16,9 @@ public interface GameApplicationRepository extends Repository<Game, Long> {
 
     List<Game> findAll();
 
-    Optional<Game> findByid(Long id);
+    Optional<Game> findById(Long id);
 
     void deleteGameById(Long id);
+
+    Game updateGame(SaveGameRequestDto saveGameRequestDto);
 }

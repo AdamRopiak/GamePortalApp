@@ -18,7 +18,8 @@ class GameApplicationFacadeTest {
             new ScreenShotRequestDto("www.screen3.com"));
 
     GameApplicationFacade gameApplicationFacade = GameAppliationFacadeConfiguration.createGameApplicationFacade(
-            new InMemoryGameApplicationRepository()
+            new InMemoryGameApplicationRepository(),
+            new GameUpdaterInterfaceImpl()
     );
 
 
@@ -122,6 +123,34 @@ class GameApplicationFacadeTest {
         //then
         assertThat(throwable).isInstanceOf(GameNotFoundException.class);
         assertThat(throwable.getMessage()).isEqualTo("Game with id: 1 not found");
+    }
+
+    @Test
+    void should_partially_update_game_entry(){
+        //given
+        SaveGameRequestDto saveGameRequestDtoOne = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDtoOne);
+        assertThat(saveGameResponseDto.title()).isEqualTo("Witcher 3");
+        assertThat(saveGameResponseDto.id()).isEqualTo(1L);
+        SaveGameRequestDto saveGameRequestDtoUpdate = new SaveGameRequestDto(
+                null,"Witcher 3 Wild Hunt", null, "Changed short Description", null, null,
+                null, null, null,null,
+                null, null
+        );
+
+        //when
+        SaveGameResponseDto updatedGameResponseDto = gameApplicationFacade.partialyUpdateGame(saveGameResponseDto.id(), saveGameRequestDtoUpdate);
+        GameDetailsResponseDto gameById = gameApplicationFacade.findGameById(updatedGameResponseDto.id());
+        //then
+        assertThat(gameById.id()).isEqualTo(1L);
+        assertThat(gameById.title()).isEqualTo("Witcher 3 Wild Hunt");
+        assertThat(gameById.shortDescription()).isEqualTo("Changed short Description");
+        assertThat(gameById.description()).isEqualTo("Long Description");
+
     }
 
 }

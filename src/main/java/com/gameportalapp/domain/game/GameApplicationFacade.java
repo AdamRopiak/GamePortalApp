@@ -14,6 +14,7 @@ import java.util.List;
 public class GameApplicationFacade {
 
     private final GameApplicationRepository gameApplicationRepository;
+    private final GameUpdaterInterface gameUpdater;
 
     SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
         if(saveGameRequestDto == null){
@@ -36,7 +37,7 @@ public class GameApplicationFacade {
     }
 
     public GameDetailsResponseDto findGameById(Long id) {
-        return gameApplicationRepository.findByid(id)
+        return gameApplicationRepository.findById(id)
                 .map(GameMapper::mapFromGameToGameDetialsResponseDto)
                 .orElseThrow(() -> new GameNotFoundException("Game with id: " +id+" not found"));
 
@@ -48,5 +49,21 @@ public class GameApplicationFacade {
         }
         log.info("Deleting Game with id: " +id);
         gameApplicationRepository.deleteGameById(id);
+    }
+
+    public SaveGameResponseDto updateGame(SaveGameRequestDto saveGameRequestDto) {
+        if(saveGameRequestDto == null){
+            return null;
+        }
+        Game game = gameApplicationRepository.updateGame(saveGameRequestDto);
+        return GameMapper.mapFromGameToSaveGameResponseDto(game);
+    }
+
+    public SaveGameResponseDto partialyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
+        Game game = gameApplicationRepository.findById(id)
+                .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
+        gameUpdater.updateGameFromDto(saveGameRequestDto, game);
+        Game save = gameApplicationRepository.save(game);
+        return GameMapper.mapFromGameToSaveGameResponseDto(save);
     }
 }
