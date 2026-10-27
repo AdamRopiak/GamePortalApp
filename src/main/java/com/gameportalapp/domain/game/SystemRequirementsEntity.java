@@ -10,11 +10,7 @@ import lombok.Setter;
 class SystemRequirementsEntity {
 
     public SystemRequirementsEntity() {
-        this.os = os;
-        this.processor = processor;
-        this.memory = memory;
-        this.graphics = graphics;
-        this.storage = storage;
+
     }
 
     public SystemRequirementsEntity(String os, String processor, String memory, String graphics, String storage) {

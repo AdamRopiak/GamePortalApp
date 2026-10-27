@@ -55,7 +55,7 @@ public class GameMapper {
                 .thumbnail(game.getThumbnail())
                 .shortDescription(game.getShortDescription())
                 .description(game.getDescription())
-                .gameUrl(game.getProfileUrl())
+                .gameUrl(game.getGameUrl())
                 .genre(game.getGenre())
                 .platform(game.getPlatform())
                 .developer(game.getDeveloper())

@@ -13,6 +13,9 @@ import java.util.List;
 @Getter
 @Setter
 class Game {
+    public Game(){
+
+    }
 
     public Game(String profileUrl, String gameName, String thumbnail, String shortDescription, String description,
                 String gameUrl, String genre, String platform, String developer, LocalDate releaseDate,

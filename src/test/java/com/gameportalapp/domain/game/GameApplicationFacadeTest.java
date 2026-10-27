@@ -137,7 +137,7 @@ class GameApplicationFacadeTest {
         assertThat(saveGameResponseDto.title()).isEqualTo("Witcher 3");
         assertThat(saveGameResponseDto.id()).isEqualTo(1L);
         SaveGameRequestDto saveGameRequestDtoUpdate = new SaveGameRequestDto(
-                null,"Witcher 3 Wild Hunt", null, "Changed short Description", null, null,
+                null,"Witcher 3 Wild Hunt", null, "Changed short Description", null, "www.witcher2.com",
                 null, null, null,null,
                 null, null
         );
@@ -150,6 +150,7 @@ class GameApplicationFacadeTest {
         assertThat(gameById.title()).isEqualTo("Witcher 3 Wild Hunt");
         assertThat(gameById.shortDescription()).isEqualTo("Changed short Description");
         assertThat(gameById.description()).isEqualTo("Long Description");
+        assertThat(gameById.gameUrl()).isEqualTo("www.witcher2.com");
 
     }
 
