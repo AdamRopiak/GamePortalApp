@@ -6,7 +6,7 @@ import org.springframework.web.client.RestClient;
 
 
 @Configuration
-public class RestClientConfig {
+class RestClientConfig {
 
     @Bean
     public RestClient mmoBombRestClient() {

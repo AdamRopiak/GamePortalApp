@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Set;
 
 @Repository
-public interface GameFetcherRepository extends CrudRepository<GameEntity, Long> {
+interface GameFetcherRepository extends CrudRepository<GameEntity, Long> {
 
     @Query("SELECT g.externalGameId FROM GameEntity g")
     Set<Long> findAllExternalIds();

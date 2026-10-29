@@ -4,6 +4,6 @@ import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsRespon
 
 import java.util.List;
 
-public interface GameFetcherDetailsInterface {
+interface GameFetcherDetailsInterface {
     List<GameFetcherDetailsResponseDto> fetchGameDetailsInfo(List<Long> gameIds);
 }

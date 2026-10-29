@@ -4,6 +4,6 @@ import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicResponse
 
 import java.util.List;
 
-public interface GameFetcherBasicInfoInterface {
+interface GameFetcherBasicInfoInterface {
     List<GameFetcherBasicResponseDto> fetchGamesFromRemote();
 }
