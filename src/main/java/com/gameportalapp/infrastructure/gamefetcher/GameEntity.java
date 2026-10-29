@@ -15,11 +15,16 @@ import java.util.List;
 class GameEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "game_id_seq")
+    @SequenceGenerator(
+            name = "game_id_seq",
+            sequenceName = "game_id_seq",
+            allocationSize = 1
+    )
     @Column(name="game_id", unique=true, nullable=false)
     private Long gameId;
 
-    @Column(unique=true, nullable=false)
+    @Column(unique=true, nullable=true)
     private Long externalGameId;
 
     @Column(name="profileUrl")
