@@ -10,6 +10,9 @@ import lombok.Setter;
 @Entity
 @Table(name="screen_shots")
 class ScreenShotsEntity {
+    public ScreenShotsEntity(){
+
+    }
 
     public ScreenShotsEntity(Game game, String screenShotUrl) {
         this.game = game;

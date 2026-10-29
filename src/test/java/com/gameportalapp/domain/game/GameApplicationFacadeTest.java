@@ -19,7 +19,8 @@ class GameApplicationFacadeTest {
 
     GameApplicationFacade gameApplicationFacade = GameAppliationFacadeConfiguration.createGameApplicationFacade(
             new InMemoryGameApplicationRepository(),
-            new GameUpdaterInterfaceImpl()
+            new GameUpdaterInterfaceImpl(),
+            new CompleteGameUpdateInterfaceImpl()
     );
 
 
@@ -151,7 +152,34 @@ class GameApplicationFacadeTest {
         assertThat(gameById.shortDescription()).isEqualTo("Changed short Description");
         assertThat(gameById.description()).isEqualTo("Long Description");
         assertThat(gameById.gameUrl()).isEqualTo("www.witcher2.com");
+    }
 
+    @Test
+    void should_complete_update_game_entry(){
+        //given
+        SaveGameRequestDto saveGameRequestDtoOne = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDtoOne);
+        assertThat(saveGameResponseDto.title()).isEqualTo("Witcher 3");
+        assertThat(saveGameResponseDto.id()).isEqualTo(1L);
+        SaveGameRequestDto completeUpdateGameRequestDto = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3 Wild Hunt", null, "New short Description", "Long Description", "www.witcher.com",
+                "RPG", null, "CD Project", LocalDate.of(2025, 9, 10),
+                null, null
+        );
+        //when
+        SaveGameResponseDto updatedGame = gameApplicationFacade.completeUpdateGame(saveGameResponseDto.id(), completeUpdateGameRequestDto);
+        GameDetailsResponseDto gameById = gameApplicationFacade.findGameById(updatedGame.id());
+        assertThat(gameById.title()).isEqualTo("Witcher 3 Wild Hunt");
+        assertThat(gameById.thumbnail()).isNull();
+        assertThat(gameById.shortDescription()).isEqualTo("New short Description");
+        assertThat(gameById.description()).isEqualTo("Long Description");
+        assertThat(gameById.platform()).isNull();
+        assertThat(gameById.minimumSystemRequirements()).isNull();
+        assertThat(gameById.screenshots().isEmpty());
     }
 
 }

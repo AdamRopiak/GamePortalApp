@@ -8,6 +8,12 @@ import lombok.Setter;
 @Setter
 @Embeddable
 class SystemRequirementsEntity {
+    private String os;
+    private String processor;
+    private String memory;
+    private String graphics;
+    private String storage;
+
 
     public SystemRequirementsEntity() {
 
@@ -20,10 +26,4 @@ class SystemRequirementsEntity {
         this.graphics = graphics;
         this.storage = storage;
     }
-
-    private String os;
-    private String processor;
-    private String memory;
-    private String graphics;
-    private String storage;
 }

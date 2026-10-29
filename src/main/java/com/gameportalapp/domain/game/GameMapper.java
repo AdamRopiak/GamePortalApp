@@ -3,7 +3,9 @@ package com.gameportalapp.domain.game;
 
 import com.gameportalapp.domain.game.dto.*;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class GameMapper {
 
@@ -46,7 +48,9 @@ public class GameMapper {
 
 
     public static GameDetailsResponseDto mapFromGameToGameDetialsResponseDto(Game game){
-        SystemRequirmentsDto systemRequirmentsDto = mapFromGameToGameDetailResponseDto(game);
+        SystemRequirmentsDto systemRequirmentsDto = game.getSystemRequirements() !=null
+                ? mapFromGameToGameDetailResponseDto(game)
+                :null;
         List<ScreenShotsDto> screenShotsDtos = mapFromScreenshotstoScreenshotsDto(game.getScreenShots());
 
         return GameDetailsResponseDto.builder()
@@ -105,6 +109,6 @@ public class GameMapper {
                         parentGame,
                         dto.screenUrl()
                 ))
-                .toList();
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 }

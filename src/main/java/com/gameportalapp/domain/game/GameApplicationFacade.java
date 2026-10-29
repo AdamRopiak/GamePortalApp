@@ -15,6 +15,7 @@ public class GameApplicationFacade {
 
     private final GameApplicationRepository gameApplicationRepository;
     private final GameUpdaterInterface gameUpdater;
+    private final CompleteGameUpdateInterface completeGameUpdater;
 
     SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
         if(saveGameRequestDto == null){
@@ -55,6 +56,21 @@ public class GameApplicationFacade {
         Game game = gameApplicationRepository.findById(id)
                 .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
         gameUpdater.updateGameFromDto(saveGameRequestDto, game);
+        Game save = gameApplicationRepository.save(game);
+        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+    }
+
+    public SaveGameResponseDto completeUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
+        Game game = gameApplicationRepository.findById(id)
+                .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
+        completeGameUpdater.completeUpdateGameFromDto(saveGameRequestDto, game);
+        game.getScreenShots().clear();
+        if (saveGameRequestDto.screenShotsDtos() != null) {
+            for (var screenDto : saveGameRequestDto.screenShotsDtos()) {
+                ScreenShotsEntity entity = new ScreenShotsEntity(game, screenDto.screenUrl());
+                game.addScreenShot(entity);
+            }
+        }
         Game save = gameApplicationRepository.save(game);
         return GameMapper.mapFromGameToSaveGameResponseDto(save);
     }

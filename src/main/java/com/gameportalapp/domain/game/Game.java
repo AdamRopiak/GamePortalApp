@@ -79,4 +79,14 @@ class Game {
 
     @Embedded
     private SystemRequirementsEntity systemRequirements;
+
+    public void addScreenShot(ScreenShotsEntity screenShot) {
+        screenShots.add(screenShot);
+        screenShot.setGame(this);
+    }
+
+    public void removeScreenShot(ScreenShotsEntity screenShot) {
+        screenShots.remove(screenShot);
+        screenShot.setGame(null);
+    }
 }
