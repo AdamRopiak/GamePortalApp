@@ -16,6 +16,7 @@ public class GameApplicationFacade {
     private final GameApplicationRepository gameApplicationRepository;
     private final GameAdder gameAdder;
     private final GameReceiver gameReceiver;
+    private final GameDeleter gameDeleter;
     private final GameUpdaterInterface gameUpdater;
     private final CompleteGameUpdateInterface completeGameUpdater;
 
@@ -36,11 +37,7 @@ public class GameApplicationFacade {
     }
 
     public void deleteGameById(Long id) {
-        if(!gameApplicationRepository.existsById(id)) {
-            throw new GameNotFoundException("Game with id: " +id+" not found");
-        }
-        log.info("Deleting Game with id: " +id);
-        gameApplicationRepository.deleteGameById(id);
+        gameDeleter.deleteGameById(id);
     }
 
     public SaveGameResponseDto partialyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {

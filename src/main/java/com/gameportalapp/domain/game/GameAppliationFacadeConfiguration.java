@@ -7,10 +7,12 @@ public class GameAppliationFacadeConfiguration {
             CompleteGameUpdateInterface completeGameUpdateInterface) {
         GameAdder gameAdder = new GameAdder(gameApplicationRepository);
         GameReceiver gameRecievier = new GameReceiver(gameApplicationRepository);
+        GameDeleter gameDeleter = new GameDeleter(gameApplicationRepository);
         return new GameApplicationFacade(
                 gameApplicationRepository,
                 gameAdder,
                 gameRecievier,
+                gameDeleter,
                 gameUpdater,
                 completeGameUpdateInterface);
     }
