@@ -15,6 +15,7 @@ public class GameApplicationFacade {
 
     private final GameApplicationRepository gameApplicationRepository;
     private final GameAdder gameAdder;
+    private final GameReceiver gameReceiver;
     private final GameUpdaterInterface gameUpdater;
     private final CompleteGameUpdateInterface completeGameUpdater;
 
@@ -23,21 +24,15 @@ public class GameApplicationFacade {
     }
 
     List<ListOfGamesInfoDto> findAllGames(){
-        return gameApplicationRepository.findAll()
-                .stream()
-                .map(GameMapper::mapFromGameToListOfGamesInfoDto)
-                .toList();
-
+        return gameReceiver.findAllGames();
     }
+
     public boolean exitsById(Long id) {
-        return gameApplicationRepository.existsById(id);
+        return gameReceiver.existsById(id);
     }
 
     public GameDetailsResponseDto findGameById(Long id) {
-        return gameApplicationRepository.findById(id)
-                .map(GameMapper::mapFromGameToGameDetialsResponseDto)
-                .orElseThrow(() -> new GameNotFoundException("Game with id: " +id+" not found"));
-
+        return gameReceiver.findGameById(id);
     }
 
     public void deleteGameById(Long id) {
