@@ -13,12 +13,10 @@ import java.util.List;
 @Log4j2
 public class GameApplicationFacade {
 
-    private final GameApplicationRepository gameApplicationRepository;
     private final GameAdder gameAdder;
     private final GameReceiver gameReceiver;
     private final GameDeleter gameDeleter;
-    private final GameUpdaterInterface gameUpdater;
-    private final CompleteGameUpdateInterface completeGameUpdater;
+    private final GameUpdater gameUpdater;
 
     SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
          return gameAdder.saveGame(saveGameRequestDto);
@@ -40,26 +38,11 @@ public class GameApplicationFacade {
         gameDeleter.deleteGameById(id);
     }
 
-    public SaveGameResponseDto partialyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
-        Game game = gameApplicationRepository.findById(id)
-                .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
-        gameUpdater.updateGameFromDto(saveGameRequestDto, game);
-        Game save = gameApplicationRepository.save(game);
-        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+    public SaveGameResponseDto partiallyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
+        return gameUpdater.partiallyUpdateGame(id, saveGameRequestDto);
     }
 
     public SaveGameResponseDto completeUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
-        Game game = gameApplicationRepository.findById(id)
-                .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
-        completeGameUpdater.completeUpdateGameFromDto(saveGameRequestDto, game);
-        game.getScreenShots().clear();
-        if (saveGameRequestDto.screenShotsDtos() != null) {
-            for (var screenDto : saveGameRequestDto.screenShotsDtos()) {
-                ScreenShotsEntity entity = new ScreenShotsEntity(game, screenDto.screenUrl());
-                game.addScreenShot(entity);
-            }
-        }
-        Game save = gameApplicationRepository.save(game);
-        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+        return  gameUpdater.completeUpdateGame(id, saveGameRequestDto);
     }
 }
