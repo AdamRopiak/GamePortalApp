@@ -5,7 +5,7 @@ import org.springframework.data.repository.Repository;
 import java.util.List;
 import java.util.Optional;
 
-public interface GameApplicationRepository extends Repository<Game, Long> {
+interface GameApplicationRepository extends Repository<Game, Long> {
 
 
     Game save(Game game);
