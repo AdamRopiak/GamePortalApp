@@ -1,7 +1,15 @@
 package com.gameportalapp.domain.game;
 
 public class GameAppliationFacadeConfiguration {
-    public static GameApplicationFacade createGameApplicationFacade(GameApplicationRepository gameApplicationRepository, GameUpdaterInterface gameUpdater, CompleteGameUpdateInterface completeGameUpdateInterface) {
-        return new GameApplicationFacade(gameApplicationRepository, gameUpdater, completeGameUpdateInterface);
+    public static GameApplicationFacade createGameApplicationFacade(
+            GameApplicationRepository gameApplicationRepository,
+            GameUpdaterInterface gameUpdater,
+            CompleteGameUpdateInterface completeGameUpdateInterface) {
+        GameAdder gameAdder = new GameAdder(gameApplicationRepository);
+        return new GameApplicationFacade(
+                gameApplicationRepository,
+                gameAdder,
+                gameUpdater,
+                completeGameUpdateInterface);
     }
 }

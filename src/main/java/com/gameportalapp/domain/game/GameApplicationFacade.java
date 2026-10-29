@@ -14,16 +14,12 @@ import java.util.List;
 public class GameApplicationFacade {
 
     private final GameApplicationRepository gameApplicationRepository;
+    private final GameAdder gameAdder;
     private final GameUpdaterInterface gameUpdater;
     private final CompleteGameUpdateInterface completeGameUpdater;
 
     SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
-        if(saveGameRequestDto == null){
-            return null;
-        }
-        Game gameToSave = GameMapper.mapFromSaveGameRequestDtoToGame(saveGameRequestDto);
-        Game save = gameApplicationRepository.save(gameToSave);
-        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+         return gameAdder.saveGame(saveGameRequestDto);
     }
 
     List<ListOfGamesInfoDto> findAllGames(){
