@@ -1,0 +1,30 @@
+package com.gameportalapp.domain.game;
+
+import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
+import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
+import lombok.AllArgsConstructor;
+
+import java.util.List;
+
+@AllArgsConstructor
+class GameReceiver {
+    private  final GameApplicationRepository gameApplicationRepository;
+
+    List<ListOfGamesInfoDto> findAllGames(){
+        return gameApplicationRepository.findAll()
+                .stream()
+                .map(GameMapper::mapFromGameToListOfGamesInfoDto)
+                .toList();
+    }
+
+    public boolean existsById(Long id) {
+        return gameApplicationRepository.existsById(id);
+    }
+
+    public GameDetailsResponseDto findGameById(Long id) {
+        return gameApplicationRepository.findById(id)
+                .map(GameMapper::mapFromGameToGameDetialsResponseDto)
+                .orElseThrow(() -> new GameNotFoundException("Game with id: " +id+" not found"));
+    }
+
+}

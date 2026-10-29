@@ -13,65 +13,36 @@ import java.util.List;
 @Log4j2
 public class GameApplicationFacade {
 
-    private final GameApplicationRepository gameApplicationRepository;
-    private final GameUpdaterInterface gameUpdater;
-    private final CompleteGameUpdateInterface completeGameUpdater;
+    private final GameAdder gameAdder;
+    private final GameReceiver gameReceiver;
+    private final GameDeleter gameDeleter;
+    private final GameUpdater gameUpdater;
 
     SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
-        if(saveGameRequestDto == null){
-            return null;
-        }
-        Game gameToSave = GameMapper.mapFromSaveGameRequestDtoToGame(saveGameRequestDto);
-        Game save = gameApplicationRepository.save(gameToSave);
-        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+         return gameAdder.saveGame(saveGameRequestDto);
     }
 
     List<ListOfGamesInfoDto> findAllGames(){
-        return gameApplicationRepository.findAll()
-                .stream()
-                .map(GameMapper::mapFromGameToListOfGamesInfoDto)
-                .toList();
-
+        return gameReceiver.findAllGames();
     }
+
     public boolean exitsById(Long id) {
-        return gameApplicationRepository.existsById(id);
+        return gameReceiver.existsById(id);
     }
 
     public GameDetailsResponseDto findGameById(Long id) {
-        return gameApplicationRepository.findById(id)
-                .map(GameMapper::mapFromGameToGameDetialsResponseDto)
-                .orElseThrow(() -> new GameNotFoundException("Game with id: " +id+" not found"));
-
+        return gameReceiver.findGameById(id);
     }
 
     public void deleteGameById(Long id) {
-        if(!gameApplicationRepository.existsById(id)) {
-            throw new GameNotFoundException("Game with id: " +id+" not found");
-        }
-        log.info("Deleting Game with id: " +id);
-        gameApplicationRepository.deleteGameById(id);
+        gameDeleter.deleteGameById(id);
     }
 
-    public SaveGameResponseDto partialyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
-        Game game = gameApplicationRepository.findById(id)
-                .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
-        gameUpdater.updateGameFromDto(saveGameRequestDto, game);
-        Game save = gameApplicationRepository.save(game);
-        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+    public SaveGameResponseDto partiallyUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
+        return gameUpdater.partiallyUpdateGame(id, saveGameRequestDto);
     }
 
     public SaveGameResponseDto completeUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
-        Game game = gameApplicationRepository.findById(id)
-                .orElseThrow(() -> new GameNotFoundException("Game with id: " + id + " not found"));
-        completeGameUpdater.completeUpdateGameFromDto(saveGameRequestDto, game);
-        game.getScreenShots().clear();
-        if (saveGameRequestDto.screenShotsDtos() != null) {
-            for (var screenDto : saveGameRequestDto.screenShotsDtos()) {
-                ScreenShotsEntity entity = new ScreenShotsEntity(game, screenDto.screenUrl());
-                game.addScreenShot(entity);
-            }
-        }
-        Game save = gameApplicationRepository.save(game);
-        return GameMapper.mapFromGameToSaveGameResponseDto(save);
+        return  gameUpdater.completeUpdateGame(id, saveGameRequestDto);
     }
 }

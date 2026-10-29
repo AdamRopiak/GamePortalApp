@@ -17,7 +17,7 @@ class GameApplicationFacadeTest {
             new ScreenShotRequestDto("www.screen2.com"),
             new ScreenShotRequestDto("www.screen3.com"));
 
-    GameApplicationFacade gameApplicationFacade = GameAppliationFacadeConfiguration.createGameApplicationFacade(
+    GameApplicationFacade gameApplicationFacade = GameApplicationFacadeConfiguration.createGameApplicationFacade(
             new InMemoryGameApplicationRepository(),
             new GameUpdaterInterfaceImpl(),
             new CompleteGameUpdateInterfaceImpl()
@@ -144,7 +144,7 @@ class GameApplicationFacadeTest {
         );
 
         //when
-        SaveGameResponseDto updatedGameResponseDto = gameApplicationFacade.partialyUpdateGame(saveGameResponseDto.id(), saveGameRequestDtoUpdate);
+        SaveGameResponseDto updatedGameResponseDto = gameApplicationFacade.partiallyUpdateGame(saveGameResponseDto.id(), saveGameRequestDtoUpdate);
         GameDetailsResponseDto gameById = gameApplicationFacade.findGameById(updatedGameResponseDto.id());
         //then
         assertThat(gameById.id()).isEqualTo(1L);
