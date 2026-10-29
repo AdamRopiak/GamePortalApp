@@ -9,7 +9,7 @@ import org.mapstruct.*;
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
         uses = {SystemRequirementsMapper.class}
 )
-public interface GameUpdaterInterface {
+interface GameUpdaterInterface {
 
 
     void updateGameFromDto(SaveGameRequestDto saveGameRequestDto, @MappingTarget Game game);

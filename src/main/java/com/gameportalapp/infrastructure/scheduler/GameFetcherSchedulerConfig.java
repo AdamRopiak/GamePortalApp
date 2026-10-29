@@ -8,5 +8,5 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @Configuration
 @EnableScheduling
 @ConditionalOnProperty(name="spring.game.fetcher.scheduler.enabled", matchIfMissing = false)
-public class GameFetcherSchedulerConfig {
+class GameFetcherSchedulerConfig {
 }

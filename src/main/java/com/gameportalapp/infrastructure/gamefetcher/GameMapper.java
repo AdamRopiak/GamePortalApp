@@ -5,7 +5,7 @@ import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
 
 import java.util.List;
 
-public class GameMapper {
+class GameMapper {
 
     static GameEntity mapFromGameFetcherDetailsDtoToGameEntity(GameFetcherDetailsResponseDto gameFetcherDetailsResponseDto){
         GameEntity game = new GameEntity();

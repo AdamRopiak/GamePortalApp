@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class GameMapper {
+class GameMapper {
 
     public static Game mapFromSaveGameRequestDtoToGame(SaveGameRequestDto saveGameRequestDto) {
         SystemRequirementsEntity systemRequirements = mapFromSaveGameRequestDtoToSystemRequirements(saveGameRequestDto);

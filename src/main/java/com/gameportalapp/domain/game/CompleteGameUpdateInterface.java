@@ -10,7 +10,7 @@ import org.mapstruct.ReportingPolicy;
         componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
-public interface CompleteGameUpdateInterface {
+interface CompleteGameUpdateInterface {
     @Mapping(target = "screenShots", ignore = true)
     void completeUpdateGameFromDto(SaveGameRequestDto saveGameRequestDto, @MappingTarget Game game);
 }
