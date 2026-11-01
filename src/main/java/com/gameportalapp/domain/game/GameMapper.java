@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 class GameMapper {
 
     public static Game mapFromSaveGameRequestDtoToGame(SaveGameRequestDto saveGameRequestDto) {
-        SystemRequirementsEntity systemRequirements = mapFromSaveGameRequestDtoToSystemRequirements(saveGameRequestDto);
+        GameSystemRequirementsEntity systemRequirements = mapFromSaveGameRequestDtoToSystemRequirements(saveGameRequestDto);
         Game gameToSave = new Game(
                 saveGameRequestDto.profileUrl(),
                 saveGameRequestDto.gameName(),
@@ -24,7 +24,7 @@ class GameMapper {
                 saveGameRequestDto.releaseDate(),
                 null,
                 systemRequirements);
-        List<ScreenShotsEntity> screenShotsEntities = mapToScreenShotsEntities(saveGameRequestDto.screenShotsDtos(), gameToSave);
+        List<GameScreenShotsEntity> screenShotsEntities = mapToScreenShotsEntities(saveGameRequestDto.screenShotsDtos(), gameToSave);
         gameToSave.setScreenShots(screenShotsEntities);
         return gameToSave;
     }
@@ -81,7 +81,7 @@ class GameMapper {
                 .build();
     }
 
-    private static List<ScreenShotsDto> mapFromScreenshotstoScreenshotsDto(List<ScreenShotsEntity> screenshots) {
+    private static List<ScreenShotsDto> mapFromScreenshotstoScreenshotsDto(List<GameScreenShotsEntity> screenshots) {
         if (screenshots == null) {
             return List.of();
         }
@@ -90,8 +90,8 @@ class GameMapper {
                 .toList();
     }
 
-    private static SystemRequirementsEntity mapFromSaveGameRequestDtoToSystemRequirements(SaveGameRequestDto saveGameRequestDto){
-        SystemRequirementsEntity systemRequirements = new SystemRequirementsEntity(
+    private static GameSystemRequirementsEntity mapFromSaveGameRequestDtoToSystemRequirements(SaveGameRequestDto saveGameRequestDto){
+        GameSystemRequirementsEntity systemRequirements = new GameSystemRequirementsEntity(
                 saveGameRequestDto.systemRequirements().os(),
                 saveGameRequestDto.systemRequirements().processor(),
                 saveGameRequestDto.systemRequirements().memory(),
@@ -100,12 +100,12 @@ class GameMapper {
         );
         return systemRequirements;
     }
-    private static List<ScreenShotsEntity> mapToScreenShotsEntities(List<ScreenShotRequestDto> dtos, Game parentGame){
+    private static List<GameScreenShotsEntity> mapToScreenShotsEntities(List<ScreenShotRequestDto> dtos, Game parentGame){
         if (dtos == null) {
             return List.of();
         }
         return dtos.stream()
-                .map(dto -> new ScreenShotsEntity(
+                .map(dto -> new GameScreenShotsEntity(
                         parentGame,
                         dto.screenUrl()
                 ))

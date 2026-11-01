@@ -13,6 +13,6 @@ class GameDeleter {
             throw new GameNotFoundException("Game with id: " +id+" not found");
         }
         log.info("Deleting Game with id: " +id);
-        gameApplicationRepository.deleteGameById(id);
+        gameApplicationRepository.deleteGameByGameId(id);
     }
 }

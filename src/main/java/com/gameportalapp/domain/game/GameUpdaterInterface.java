@@ -7,7 +7,7 @@ import org.mapstruct.*;
         componentModel = "spring",
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        uses = {SystemRequirementsMapper.class}
+        uses = {GameSystemRequirementsMapper.class}
 )
 interface GameUpdaterInterface {
 

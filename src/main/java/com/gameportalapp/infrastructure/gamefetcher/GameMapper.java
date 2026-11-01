@@ -36,7 +36,7 @@ class GameMapper {
             List<ScreenShotsEntity> screenShots = gameFetcherDetailsResponseDto.screenshots().stream()
                     .map(screenShotsDto -> {
                         ScreenShotsEntity screenShot = new ScreenShotsEntity();
-                        screenShot.setExternalImageId((long) screenShotsDto.id());
+                        screenShot.setExternalImageId(screenShotsDto.id());
                         screenShot.setScreenShotUrl(screenShotsDto.image());
                         screenShot.setGame(game);
                         return screenShot;

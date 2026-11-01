@@ -42,7 +42,7 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
     }
 
     @Override
-    public void deleteGameById(Long id) {
+    public void deleteGameByGameId(Long id) {
         db.remove(id);
     }
 

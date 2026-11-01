@@ -3,6 +3,7 @@ package com.gameportalapp.infrastructure.gamefetcher;
 import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherBasicResponseDto;
 import com.gameportalapp.infrastructure.gamefetcher.dto.GameFetcherDetailsResponseDto;
 import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +18,7 @@ public class GameFetcherService {
     private final GameFetcherBasicInfoInterface gameFetcherBasicInfo;
     private final GameFetcherRepository gameFetcherRepository;
 
+    @Transactional
     public List<SavedGamesResponseDto> fetchGameListAndSaveInDatabase(){
 
         List<GameFetcherBasicResponseDto> gameFetcherBasicResponseDtos = gameFetcherBasicInfo.fetchGamesFromRemote();

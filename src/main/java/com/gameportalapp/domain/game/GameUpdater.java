@@ -26,7 +26,7 @@ class GameUpdater {
         game.getScreenShots().clear();
         if (saveGameRequestDto.screenShotsDtos() != null) {
             for (var screenDto : saveGameRequestDto.screenShotsDtos()) {
-                ScreenShotsEntity entity = new ScreenShotsEntity(game, screenDto.screenUrl());
+                GameScreenShotsEntity entity = new GameScreenShotsEntity(game, screenDto.screenUrl());
                 game.addScreenShot(entity);
             }
         }
