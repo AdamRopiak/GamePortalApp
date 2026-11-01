@@ -5,8 +5,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
-interface SystemRequirementsMapper {
+interface GameSystemRequirementsMapper {
 
-        SystemRequirementsEntity map(SystemRequirmentsDto dto);
+        GameSystemRequirementsEntity map(SystemRequirmentsDto dto);
 
 }

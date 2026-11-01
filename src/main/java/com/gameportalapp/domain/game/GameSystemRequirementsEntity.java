@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Embeddable
-class SystemRequirementsEntity {
+class GameSystemRequirementsEntity {
     private String os;
     private String processor;
     private String memory;
@@ -15,11 +15,11 @@ class SystemRequirementsEntity {
     private String storage;
 
 
-    public SystemRequirementsEntity() {
+    public GameSystemRequirementsEntity() {
 
     }
 
-    public SystemRequirementsEntity(String os, String processor, String memory, String graphics, String storage) {
+    public GameSystemRequirementsEntity(String os, String processor, String memory, String graphics, String storage) {
         this.os = os;
         this.processor = processor;
         this.memory = memory;

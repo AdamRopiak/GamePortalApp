@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record GameFetcherScreenShotsDto(
-        int id,
+        Long id,
         String image
 ) {
 }

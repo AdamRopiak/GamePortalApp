@@ -9,12 +9,12 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name="screen_shots")
-class ScreenShotsEntity {
-    public ScreenShotsEntity(){
+class GameScreenShotsEntity {
+    public GameScreenShotsEntity(){
 
     }
 
-    public ScreenShotsEntity(Game game, String screenShotUrl) {
+    public GameScreenShotsEntity(Game game, String screenShotUrl) {
         this.game = game;
         this.screenShotUrl = screenShotUrl;
     }

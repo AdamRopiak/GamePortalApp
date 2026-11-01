@@ -19,7 +19,7 @@ class Game {
 
     public Game(String profileUrl, String gameName, String thumbnail, String shortDescription, String description,
                 String gameUrl, String genre, String platform, String developer, LocalDate releaseDate,
-                List<ScreenShotsEntity> screenShots, SystemRequirementsEntity systemRequirements) {
+                List<GameScreenShotsEntity> screenShots, GameSystemRequirementsEntity systemRequirements) {
         this.profileUrl = profileUrl;
         this.gameName = gameName;
         this.thumbnail = thumbnail;
@@ -34,13 +34,14 @@ class Game {
         this.systemRequirements = systemRequirements;
     }
 
-    @Id
+
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "game_id_seq")
     @SequenceGenerator(
             name = "game_id_seq",
             sequenceName = "game_id_seq",
             allocationSize = 1
     )
+    @Id
     @Column(name="game_id", unique=true, nullable=false)
     private Long gameId;
 
@@ -75,17 +76,17 @@ class Game {
     private LocalDate releaseDate;
 
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ScreenShotsEntity> screenShots = new ArrayList<>();
+    private List<GameScreenShotsEntity> screenShots = new ArrayList<>();
 
     @Embedded
-    private SystemRequirementsEntity systemRequirements;
+    private GameSystemRequirementsEntity systemRequirements;
 
-    public void addScreenShot(ScreenShotsEntity screenShot) {
+    public void addScreenShot(GameScreenShotsEntity screenShot) {
         screenShots.add(screenShot);
         screenShot.setGame(this);
     }
 
-    public void removeScreenShot(ScreenShotsEntity screenShot) {
+    public void removeScreenShot(GameScreenShotsEntity screenShot) {
         screenShots.remove(screenShot);
         screenShot.setGame(null);
     }
