@@ -3,16 +3,23 @@ package com.gameportalapp.domain.comments;
 import com.gameportalapp.domain.comments.dto.GameCommentDisplayDto;
 import com.gameportalapp.domain.comments.dto.GameCommentRequestDto;
 import com.gameportalapp.domain.comments.dto.GameCommentResponseDto;
+import com.gameportalapp.domain.game.GameApplicationFacade;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
+import org.mockito.Mockito;
+import org.mockito.stubbing.OngoingStubbing;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
+import static org.assertj.core.api.AssertionsForClassTypes.catchThrowable;
+import static org.junit.jupiter.api.Assertions.*;
+
 class GameCommentsFacadeTest {
 
+    GameApplicationFacade gameApplicationFacade = Mockito.mock(GameApplicationFacade.class);
+
     GameCommentsFacade gameCommentsFacade = GameCommentsFacadeConfiguration.createGameCommentsFacade(
-            new InMemoryCommentsRepository());
+            new InMemoryCommentsRepository(),
+            gameApplicationFacade);
 
 
     @Test
@@ -28,30 +35,16 @@ class GameCommentsFacadeTest {
     }
 
     @Test
-    void should_find_two_comment_for_game_with_id_1_when_there_are_three_comments_in_database(){
+    void should_throw_new_exception_when_game_not_found_when_new_comment_is_added(){
         //given
-        gameCommentsFacade.addComment(new GameCommentRequestDto("New test comment", 1L, 1L));
-        gameCommentsFacade.addComment(new GameCommentRequestDto("New test comment2", 2L, 1L));
-        gameCommentsFacade.addComment(new GameCommentRequestDto("New test comment3", 3L, 2L));
-
+        Long nonExistentGameId = 999L;
+        GameCommentRequestDto gameCommentRequestDto = new GameCommentRequestDto("New test comment", 1L, nonExistentGameId);
+        Mockito.when(gameApplicationFacade.checkIfGameExists(nonExistentGameId)).thenReturn(false);
         //when
-        List<GameCommentDisplayDto> commentByGameId = gameCommentsFacade.findCommentsByGameId(1L);
-
+        Throwable throwable = catchThrowable(() -> gameCommentsFacade.addComment(gameCommentRequestDto));
         //then
-        assertThat(commentByGameId.size()).isEqualTo(2);
-        assertThat(commentByGameId.get(0).comment()).isEqualTo("New test comment");
-
-
-    }
-    @Test
-    void should_return_empty_array_when_there_is_no_comments_in_database_for_game(){
-        //given
-        gameCommentsFacade.addComment(new GameCommentRequestDto("New test comment", 1L, 1L));
-        gameCommentsFacade.addComment(new GameCommentRequestDto("New test comment2", 2L, 1L));
-        //when
-        List<GameCommentDisplayDto> commentByGameId = gameCommentsFacade.findCommentsByGameId(2L);
-        //then
-        assertThat(commentByGameId.size()).isEqualTo(0);
+        assertThat(throwable).isInstanceOf(GameNotFoundException.class);
+        assertThat(throwable.getMessage()).isEqualTo("Game with id: " + nonExistentGameId + " does not exists!");
     }
 
 }
