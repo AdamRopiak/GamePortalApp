@@ -1,5 +1,6 @@
 package com.gameportalapp.domain.comments;
 
+import com.gameportalapp.domain.comments.dto.GameCommentDisplayDto;
 import com.gameportalapp.domain.comments.dto.GameCommentRequestDto;
 import com.gameportalapp.domain.comments.dto.GameCommentResponseDto;
 import com.gameportalapp.domain.game.GameApplicationFacade;
