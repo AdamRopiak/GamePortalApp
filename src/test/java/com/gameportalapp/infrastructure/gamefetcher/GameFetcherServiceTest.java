@@ -12,9 +12,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 class GameFetcherServiceTest {
     GameFetcherSystemRequirmentsDto systemRequirments = new GameFetcherSystemRequirmentsDto("Windows", "I3", "16GB", "GTX 5060", "150GB");
     List<GameFetcherScreenShotsDto> screenShots = List.of(
-            new GameFetcherScreenShotsDto(1, "www.screen1.com"),
-            new GameFetcherScreenShotsDto(2, "www.screen2.com"),
-            new GameFetcherScreenShotsDto(3, "www.screen3.com"));
+            new GameFetcherScreenShotsDto(1L, "www.screen1.com"),
+            new GameFetcherScreenShotsDto(2L, "www.screen2.com"),
+            new GameFetcherScreenShotsDto(3L, "www.screen3.com"));
 
 
     @Test
