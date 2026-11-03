@@ -1,7 +1,7 @@
 package com.gameportalapp.domain.comments.dto;
 
 public record GameCommentRequestDto(
-        String commnet,
+        String comment,
         Long userId,
         Long gameId
 ) {
