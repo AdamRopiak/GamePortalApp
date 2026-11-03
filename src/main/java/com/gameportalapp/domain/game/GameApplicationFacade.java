@@ -45,4 +45,8 @@ public class GameApplicationFacade {
     public SaveGameResponseDto completeUpdateGame(Long id, SaveGameRequestDto saveGameRequestDto) {
         return  gameUpdater.completeUpdateGame(id, saveGameRequestDto);
     }
+
+    public boolean checkIfGameExists(Long gameId) {
+        return gameReceiver.existsById(gameId);
+    }
 }
