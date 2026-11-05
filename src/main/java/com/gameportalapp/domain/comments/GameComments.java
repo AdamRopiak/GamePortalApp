@@ -8,7 +8,7 @@ import lombok.Setter;
 @Table(name = "comments")
 @Getter
 @Setter
-public class GameComments {
+class GameComments {
     public GameComments() {
     }
 
