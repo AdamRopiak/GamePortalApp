@@ -6,11 +6,13 @@ import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @AllArgsConstructor
 @Log4j2
+@Service
 public class GameApplicationFacade {
 
     private final GameAdder gameAdder;
@@ -18,11 +20,11 @@ public class GameApplicationFacade {
     private final GameDeleter gameDeleter;
     private final GameUpdater gameUpdater;
 
-    SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
+    public SaveGameResponseDto saveGame(SaveGameRequestDto saveGameRequestDto) {
          return gameAdder.saveGame(saveGameRequestDto);
     }
 
-    List<ListOfGamesInfoDto> findAllGames(){
+    public List<ListOfGamesInfoDto> findAllGames(){
         return gameReceiver.findAllGames();
     }
 

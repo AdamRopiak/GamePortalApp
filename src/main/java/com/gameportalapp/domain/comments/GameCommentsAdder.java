@@ -4,8 +4,10 @@ import com.gameportalapp.domain.comments.dto.GameCommentRequestDto;
 import com.gameportalapp.domain.comments.dto.GameCommentResponseDto;
 import com.gameportalapp.domain.game.GameApplicationFacade;
 import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 
 @AllArgsConstructor
+@Service
 class GameCommentsAdder {
     private final GameCommentsRepository gameCommentsRepository;
     private final GameApplicationFacade gameApplicationFacade;
