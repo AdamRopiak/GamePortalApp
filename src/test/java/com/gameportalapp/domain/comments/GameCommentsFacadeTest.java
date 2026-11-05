@@ -21,9 +21,12 @@ class GameCommentsFacadeTest {
     GameApplicationFacade gameApplicationFacade = mock(GameApplicationFacade.class);
     GameCommentsRepository gameCommentsRepository = new InMemoryCommentsRepository();
     GameCommentsAdder gameCommentsAdder = new GameCommentsAdder(gameCommentsRepository, gameApplicationFacade);
+    GameCommentsReceiver gameCommentsReceiver = new GameCommentsReceiver(gameCommentsRepository);
 
     GameCommentsFacade gameCommentsFacade = GameCommentsFacadeConfiguration.createGameCommentsFacade(
-            gameCommentsRepository, gameCommentsAdder);
+            gameCommentsRepository,
+            gameCommentsAdder,
+            gameCommentsReceiver);
 
 
     @Test
