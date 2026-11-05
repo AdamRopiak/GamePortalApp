@@ -19,11 +19,14 @@ import static org.mockito.Mockito.mock;
 class GameCommentsFacadeTest {
 
     GameApplicationFacade gameApplicationFacade = mock(GameApplicationFacade.class);
-
+    GameCommentsRepository gameCommentsRepository = new InMemoryCommentsRepository();
+    GameCommentsAdder gameCommentsAdder = new GameCommentsAdder(gameCommentsRepository, gameApplicationFacade);
+    GameCommentsReceiver gameCommentsReceiver = new GameCommentsReceiver(gameCommentsRepository);
 
     GameCommentsFacade gameCommentsFacade = GameCommentsFacadeConfiguration.createGameCommentsFacade(
-            new InMemoryCommentsRepository(),
-            gameApplicationFacade);
+            gameCommentsRepository,
+            gameCommentsAdder,
+            gameCommentsReceiver);
 
 
     @Test
