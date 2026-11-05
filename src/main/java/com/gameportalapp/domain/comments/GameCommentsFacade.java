@@ -21,7 +21,7 @@ public class GameCommentsFacade {
        if(!checkIfGameExists){
            throw new GameNotFoundException("Game with id: " + requestDto.gameId() + " does not exists!");
        }
-       GameComments gameComments = gameCommentsRepository.save(new GameComments(requestDto.commnet(), requestDto.userId(), requestDto.gameId()));
+       GameComments gameComments = gameCommentsRepository.save(new GameComments(requestDto.comment(), requestDto.userId(), requestDto.gameId()));
        return GameCommentResponseDto.builder()
                .comment(gameComments.getComment())
                .gameId(gameComments.getGameId())
