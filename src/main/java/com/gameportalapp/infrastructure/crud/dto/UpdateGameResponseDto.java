@@ -4,5 +4,5 @@ import lombok.Builder;
 import org.springframework.http.HttpStatus;
 
 @Builder
-public record PutGameResponseDto(String message, HttpStatus httpStatus) {
+public record UpdateGameResponseDto(String message, HttpStatus httpStatus) {
 }

@@ -5,10 +5,7 @@ import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
-import com.gameportalapp.infrastructure.crud.dto.GameDeleteResponseDto;
-import com.gameportalapp.infrastructure.crud.dto.GetAllGamesResponseDto;
-import com.gameportalapp.infrastructure.crud.dto.PutGameRequestDto;
-import com.gameportalapp.infrastructure.crud.dto.PutGameResponseDto;
+import com.gameportalapp.infrastructure.crud.dto.*;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,11 +40,20 @@ public class GameAdminController {
     }
 
     @PutMapping("/{gameId}")
-    public ResponseEntity<PutGameResponseDto> updateGameEntity(@PathVariable Long gameId,
-                                                               @RequestBody PutGameRequestDto putRequest){
+    public ResponseEntity<UpdateGameResponseDto> completeUpdateGame(@PathVariable Long gameId,
+                                                                    @RequestBody PutGameRequestDto putRequest){
         SaveGameRequestDto saveGameRequestDto = GameControllerMapper.mapFromPutGameRequestDtoToSaveGameRequestDto(putRequest);
         SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.completeUpdateGame(gameId, saveGameRequestDto);
-        PutGameResponseDto responseDto = new PutGameResponseDto("Game with id: " + saveGameResponseDto.id() + " updated", HttpStatus.OK);
+        UpdateGameResponseDto responseDto = new UpdateGameResponseDto("Game with id: " + saveGameResponseDto.id() + " updated", HttpStatus.OK);
+        return ResponseEntity.ok(responseDto);
+    }
+
+    @PatchMapping("/{gameId}")
+    public ResponseEntity<UpdateGameResponseDto> partiallyUpdateGame(@PathVariable Long gameId,
+                                                                     @RequestBody PatchGameRequestDto patchGameRequestDto){
+        SaveGameRequestDto saveGameRequestDto = GameControllerMapper.mapFromPatchGameRequestDtoToSaveGameRequestDto(patchGameRequestDto);
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.partiallyUpdateGame(gameId, saveGameRequestDto);
+        UpdateGameResponseDto responseDto = new UpdateGameResponseDto("Game with id: " + saveGameResponseDto.id() + " updated", HttpStatus.OK);
         return ResponseEntity.ok(responseDto);
     }
 }

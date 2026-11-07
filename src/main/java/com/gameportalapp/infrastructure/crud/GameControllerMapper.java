@@ -4,8 +4,8 @@ import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.infrastructure.crud.dto.GameDeleteResponseDto;
 import com.gameportalapp.infrastructure.crud.dto.GetAllGamesResponseDto;
+import com.gameportalapp.infrastructure.crud.dto.PatchGameRequestDto;
 import com.gameportalapp.infrastructure.crud.dto.PutGameRequestDto;
-import com.gameportalapp.infrastructure.crud.dto.PutGameResponseDto;
 import org.springframework.http.HttpStatus;
 
 import java.util.List;
@@ -37,4 +37,20 @@ public class GameControllerMapper {
                 .build();
     }
 
+    public static SaveGameRequestDto mapFromPatchGameRequestDtoToSaveGameRequestDto(PatchGameRequestDto patchGameRequestDto) {
+        return SaveGameRequestDto.builder()
+                .profileUrl(patchGameRequestDto.profileUrl())
+                .gameName(patchGameRequestDto.gameName())
+                .thumbnail(patchGameRequestDto.thumbnail())
+                .shortDescription(patchGameRequestDto.shortDescription())
+                .description(patchGameRequestDto.description())
+                .gameUrl(patchGameRequestDto.gameUrl())
+                .genre(patchGameRequestDto.genre())
+                .platform(patchGameRequestDto.platform())
+                .developer(patchGameRequestDto.developer())
+                .releaseDate(patchGameRequestDto.releaseDate())
+                .systemRequirements(patchGameRequestDto.systemRequirements())
+                .screenShotsDtos(patchGameRequestDto.screenShotsDtos())
+                .build();
+    }
 }
