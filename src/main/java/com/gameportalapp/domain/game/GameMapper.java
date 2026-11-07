@@ -38,6 +38,7 @@ class GameMapper {
 
     public static ListOfGamesInfoDto mapFromGameToListOfGamesInfoDto(Game game){
         return ListOfGamesInfoDto.builder()
+                .gameId(game.getGameId())
                 .thumbnail(game.getThumbnail())
                 .title(game.getGameName())
                 .shortDescription(game.getShortDescription())
