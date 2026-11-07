@@ -1,0 +1,35 @@
+package com.gameportalapp.infrastructure.crud;
+
+import com.gameportalapp.domain.game.GameApplicationFacade;
+import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
+import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
+import com.gameportalapp.infrastructure.crud.dto.GetAllGamesResponseDto;
+import lombok.AllArgsConstructor;
+import org.apache.coyote.Response;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("api/v1/game")
+@AllArgsConstructor
+public class GameApplicationController {
+    private final GameApplicationFacade gameApplicationFacade;
+
+    @GetMapping
+    public ResponseEntity<GetAllGamesResponseDto> getAllGames() {
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames();
+        GetAllGamesResponseDto getAllGamesResponseDto = GameControllerMapper.mapFromListOfGamesInfoDtoToGetAllGamesResponseDto(allGames);
+        return ResponseEntity.ok(getAllGamesResponseDto);
+    }
+
+    @GetMapping("/{gameId}")
+    public ResponseEntity<GameDetailsResponseDto> getGameById(@PathVariable Long gameId){
+        GameDetailsResponseDto gameById = gameApplicationFacade.findGameById(gameId);
+        return ResponseEntity.ok(gameById);
+    }
+}

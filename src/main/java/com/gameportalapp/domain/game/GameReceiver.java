@@ -3,10 +3,12 @@ package com.gameportalapp.domain.game;
 import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @AllArgsConstructor
+@Service
 class GameReceiver {
     private  final GameApplicationRepository gameApplicationRepository;
 
