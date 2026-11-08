@@ -1,11 +1,10 @@
-package com.gameportalapp.infrastructure.crud;
+package com.gameportalapp.infrastructure.crud.gamecontroller;
 
 import com.gameportalapp.domain.game.GameApplicationFacade;
 import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
-import com.gameportalapp.infrastructure.crud.dto.GetAllGamesResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.GetAllGamesResponseDto;
 import lombok.AllArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

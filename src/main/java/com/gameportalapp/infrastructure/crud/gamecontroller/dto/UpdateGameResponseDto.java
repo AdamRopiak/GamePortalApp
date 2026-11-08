@@ -1,4 +1,4 @@
-package com.gameportalapp.infrastructure.crud.dto;
+package com.gameportalapp.infrastructure.crud.gamecontroller.dto;
 
 import lombok.Builder;
 import org.springframework.http.HttpStatus;

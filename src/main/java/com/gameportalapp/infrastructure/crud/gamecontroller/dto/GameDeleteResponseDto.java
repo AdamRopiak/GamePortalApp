@@ -1,4 +1,4 @@
-package com.gameportalapp.infrastructure.crud.dto;
+package com.gameportalapp.infrastructure.crud.gamecontroller.dto;
 
 import org.springframework.http.HttpStatus;
 

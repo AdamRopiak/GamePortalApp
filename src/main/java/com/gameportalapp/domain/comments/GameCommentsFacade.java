@@ -5,11 +5,13 @@ import com.gameportalapp.domain.comments.dto.GameCommentRequestDto;
 import com.gameportalapp.domain.comments.dto.GameCommentResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.Setter;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @AllArgsConstructor
 @Setter
+@Service
 public class GameCommentsFacade {
 
     private final GameCommentsRepository gameCommentsRepository;

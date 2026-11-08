@@ -1,11 +1,11 @@
-package com.gameportalapp.infrastructure.crud;
+package com.gameportalapp.infrastructure.crud.gamecontroller;
 
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
-import com.gameportalapp.infrastructure.crud.dto.GameDeleteResponseDto;
-import com.gameportalapp.infrastructure.crud.dto.GetAllGamesResponseDto;
-import com.gameportalapp.infrastructure.crud.dto.PatchGameRequestDto;
-import com.gameportalapp.infrastructure.crud.dto.PutGameRequestDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.GameDeleteResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.GetAllGamesResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.PatchGameRequestDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.PutGameRequestDto;
 import org.springframework.http.HttpStatus;
 
 import java.util.List;
