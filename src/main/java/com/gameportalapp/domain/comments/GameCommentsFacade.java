@@ -14,12 +14,11 @@ import java.util.List;
 @Service
 public class GameCommentsFacade {
 
-    private final GameCommentsRepository gameCommentsRepository;
     private final GameCommentsAdder commentsAdder;
     private final GameCommentsReceiver gameCommentsReceiver;
 
-   public GameCommentResponseDto addComment(GameCommentRequestDto requestDto){
-       return commentsAdder.addComment(requestDto);
+   public GameCommentResponseDto addComment(Long gameId,GameCommentRequestDto requestDto){
+       return commentsAdder.addComment(gameId, requestDto);
    }
 
    public List<GameCommentDisplayDto> findCommentsByGameId(Long gameId){
