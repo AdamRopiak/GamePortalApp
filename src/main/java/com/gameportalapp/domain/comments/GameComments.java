@@ -17,7 +17,12 @@ class GameComments {
         this.userId = userId;
         this.gameId = gameId;
     }
-
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "comments_id_seq")
+    @SequenceGenerator(
+            name = "comments_id_seq",
+            sequenceName = "comments_id_seq",
+            allocationSize = 1
+    )
     @Id
     private Long id;
 

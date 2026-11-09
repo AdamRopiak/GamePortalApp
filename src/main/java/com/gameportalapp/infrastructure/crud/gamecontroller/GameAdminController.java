@@ -1,11 +1,11 @@
-package com.gameportalapp.infrastructure.crud;
+package com.gameportalapp.infrastructure.crud.gamecontroller;
 
 import com.gameportalapp.domain.game.GameApplicationFacade;
 import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
-import com.gameportalapp.infrastructure.crud.dto.*;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.*;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
