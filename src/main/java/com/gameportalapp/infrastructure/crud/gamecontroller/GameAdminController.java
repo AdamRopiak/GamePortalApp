@@ -7,6 +7,7 @@ import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
 import com.gameportalapp.infrastructure.crud.gamecontroller.dto.*;
 import lombok.AllArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +17,18 @@ import java.util.List;
 @RestController
 @RequestMapping("api/v1/admin")
 @AllArgsConstructor
+@Log4j2
 public class GameAdminController {
     private final GameApplicationFacade gameApplicationFacade;
+
+    @PostMapping
+    public ResponseEntity<PostGameResponseDto> postGame(@RequestBody SaveGameRequestDto saveGameRequestDto){
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDto);
+        PostGameResponseDto postGameResponseDto = GameControllerMapper.mapFromSaveGameResponseDtoToPostGameResponseDto(saveGameResponseDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(postGameResponseDto);
+
+
+    }
 
     @GetMapping
     public ResponseEntity<GetAllGamesResponseDto> getAllGames() {
@@ -44,6 +55,7 @@ public class GameAdminController {
                                                                     @RequestBody PutGameRequestDto putRequest){
         SaveGameRequestDto saveGameRequestDto = GameControllerMapper.mapFromPutGameRequestDtoToSaveGameRequestDto(putRequest);
         SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.completeUpdateGame(gameId, saveGameRequestDto);
+        log.info("Received screenshots count: {}", saveGameRequestDto.screenShotsDtos().size());
         UpdateGameResponseDto responseDto = new UpdateGameResponseDto("Game with id: " + saveGameResponseDto.id() + " updated", HttpStatus.OK);
         return ResponseEntity.ok(responseDto);
     }

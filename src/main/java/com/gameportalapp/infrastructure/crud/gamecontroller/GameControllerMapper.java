@@ -2,10 +2,8 @@ package com.gameportalapp.infrastructure.crud.gamecontroller;
 
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
-import com.gameportalapp.infrastructure.crud.gamecontroller.dto.GameDeleteResponseDto;
-import com.gameportalapp.infrastructure.crud.gamecontroller.dto.GetAllGamesResponseDto;
-import com.gameportalapp.infrastructure.crud.gamecontroller.dto.PatchGameRequestDto;
-import com.gameportalapp.infrastructure.crud.gamecontroller.dto.PutGameRequestDto;
+import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.*;
 import org.springframework.http.HttpStatus;
 
 import java.util.List;
@@ -51,6 +49,14 @@ public class GameControllerMapper {
                 .releaseDate(patchGameRequestDto.releaseDate())
                 .systemRequirements(patchGameRequestDto.systemRequirements())
                 .screenShotsDtos(patchGameRequestDto.screenShotsDtos())
+                .build();
+    }
+
+    public static PostGameResponseDto mapFromSaveGameResponseDtoToPostGameResponseDto(SaveGameResponseDto saveGameResponseDto) {
+        return PostGameResponseDto.builder()
+                .gameId(saveGameResponseDto.id())
+                .title(saveGameResponseDto.title())
+                .gameUrl(saveGameResponseDto.gameUrl())
                 .build();
     }
 }
