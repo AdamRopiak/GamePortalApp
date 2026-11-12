@@ -12,7 +12,6 @@ import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.GetAllG
 import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.PostGameResponseDto;
 import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.UpdateGameResponseDto;
 import lombok.AllArgsConstructor;
-import lombok.extern.log4j.Log4j2;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +22,6 @@ import java.util.List;
 @RestController
 @RequestMapping("api/v1/admin")
 @AllArgsConstructor
-@Log4j2
 public class GameAdminController {
     private final GameApplicationFacade gameApplicationFacade;
 
@@ -61,7 +59,6 @@ public class GameAdminController {
                                                                     @RequestBody PutGameRequestDto putRequest){
         SaveGameRequestDto saveGameRequestDto = GameControllerMapper.mapFromPutGameRequestDtoToSaveGameRequestDto(putRequest);
         SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.completeUpdateGame(gameId, saveGameRequestDto);
-        log.info("Received screenshots count: {}", saveGameRequestDto.screenShotsDtos().size());
         UpdateGameResponseDto responseDto = new UpdateGameResponseDto("Game with id: " + saveGameResponseDto.id() + " updated", HttpStatus.OK);
         return ResponseEntity.ok(responseDto);
     }
