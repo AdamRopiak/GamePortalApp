@@ -1,4 +1,4 @@
-package com.gameportalapp.infrastructure.crud.gamecontroller.dto;
+package com.gameportalapp.infrastructure.crud.gamecontroller.dto.response;
 
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import lombok.Builder;

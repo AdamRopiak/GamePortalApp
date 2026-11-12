@@ -5,8 +5,14 @@ import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
-import com.gameportalapp.infrastructure.crud.gamecontroller.dto.*;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.request.PatchGameRequestDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.request.PutGameRequestDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.GameDeleteResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.GetAllGamesResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.PostGameResponseDto;
+import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.UpdateGameResponseDto;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,9 +25,18 @@ import java.util.List;
 public class GameAdminController {
     private final GameApplicationFacade gameApplicationFacade;
 
+    @PostMapping
+    public ResponseEntity<PostGameResponseDto> postGame(@RequestBody SaveGameRequestDto saveGameRequestDto){
+        SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDto);
+        PostGameResponseDto postGameResponseDto = GameControllerMapper.mapFromSaveGameResponseDtoToPostGameResponseDto(saveGameResponseDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(postGameResponseDto);
+
+
+    }
+
     @GetMapping
-    public ResponseEntity<GetAllGamesResponseDto> getAllGames() {
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames();
+    public ResponseEntity<GetAllGamesResponseDto> getAllGames(Pageable pageable) {
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(pageable);
         GetAllGamesResponseDto getAllGamesResponseDto = GameControllerMapper.mapFromListOfGamesInfoDtoToGetAllGamesResponseDto(allGames);
         return ResponseEntity.ok(getAllGamesResponseDto);
     }

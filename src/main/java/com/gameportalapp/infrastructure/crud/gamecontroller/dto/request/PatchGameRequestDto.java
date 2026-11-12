@@ -1,4 +1,4 @@
-package com.gameportalapp.infrastructure.crud.gamecontroller.dto;
+package com.gameportalapp.infrastructure.crud.gamecontroller.dto.request;
 
 import com.gameportalapp.domain.game.dto.ScreenShotRequestDto;
 import com.gameportalapp.domain.game.dto.SystemRequirmentsDto;

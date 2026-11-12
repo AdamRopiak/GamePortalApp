@@ -1,5 +1,6 @@
 package com.gameportalapp.domain.game;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.Repository;
 
 import java.util.List;
@@ -12,7 +13,7 @@ interface GameApplicationRepository extends Repository<Game, Long> {
 
     boolean existsById(Long id);
 
-    List<Game> findAll();
+    List<Game> findAll(Pageable pageable);
 
     Optional<Game> findById(Long id);
 
