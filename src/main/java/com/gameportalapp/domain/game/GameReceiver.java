@@ -3,6 +3,7 @@ package com.gameportalapp.domain.game;
 import com.gameportalapp.domain.game.dto.GameDetailsResponseDto;
 import com.gameportalapp.domain.game.dto.ListOfGamesInfoDto;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,8 +13,8 @@ import java.util.List;
 class GameReceiver {
     private  final GameApplicationRepository gameApplicationRepository;
 
-    List<ListOfGamesInfoDto> findAllGames(){
-        return gameApplicationRepository.findAll()
+    List<ListOfGamesInfoDto> findAllGames(Pageable pageable){
+        return gameApplicationRepository.findAll(pageable)
                 .stream()
                 .map(GameMapper::mapFromGameToListOfGamesInfoDto)
                 .toList();

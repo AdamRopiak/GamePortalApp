@@ -6,6 +6,7 @@ import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
 import com.gameportalapp.domain.game.dto.SaveGameResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,8 +25,8 @@ public class GameApplicationFacade {
          return gameAdder.saveGame(saveGameRequestDto);
     }
 
-    public List<ListOfGamesInfoDto> findAllGames(){
-        return gameReceiver.findAllGames();
+    public List<ListOfGamesInfoDto> findAllGames(Pageable pageable){
+        return gameReceiver.findAllGames(pageable);
     }
 
     public boolean exitsById(Long id) {

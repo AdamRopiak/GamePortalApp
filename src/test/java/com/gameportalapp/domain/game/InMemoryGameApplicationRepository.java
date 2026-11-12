@@ -1,6 +1,7 @@
 package com.gameportalapp.domain.game;
 
-import com.gameportalapp.domain.game.dto.SaveGameRequestDto;
+
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,7 +30,7 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
     }
 
     @Override
-    public List<Game> findAll() {
+    public List<Game> findAll(Pageable pageable) {
         return db.values()
                 .stream()
                 .toList();

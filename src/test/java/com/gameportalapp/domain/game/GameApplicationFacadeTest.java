@@ -2,6 +2,7 @@ package com.gameportalapp.domain.game;
 
 import com.gameportalapp.domain.game.dto.*;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -69,7 +70,7 @@ class GameApplicationFacadeTest {
         gameApplicationFacade.saveGame(saveGameRequestDtoOne);
         gameApplicationFacade.saveGame(saveGameRequestDtoTwo);
         //when
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames();
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(Pageable.unpaged());
         //then
         assertThat(allGames.size()).isEqualTo(2);
 
@@ -112,7 +113,7 @@ class GameApplicationFacadeTest {
         SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDtoOne);
         //when
         gameApplicationFacade.deleteGameById(saveGameResponseDto.id());
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames();
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(Pageable.unpaged());
         //then
         assertThat(allGames.size()).isEqualTo(0);
     }
