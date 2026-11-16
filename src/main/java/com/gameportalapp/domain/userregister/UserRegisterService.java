@@ -1,0 +1,39 @@
+package com.gameportalapp.domain.userregister;
+
+import com.gameportalapp.domain.userregister.dto.RegisterUserRequestDto;
+import com.gameportalapp.domain.userregister.dto.RegisterUserResponseDto;
+import com.gameportalapp.infrastructure.usersecurity.Role;
+import lombok.AllArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Set;
+
+@AllArgsConstructor
+@Log4j2
+public class UserRegisterService {
+
+    private final UserRegisterRepository userLoginAndRegisterRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public RegisterUserResponseDto registerNewUser(RegisterUserRequestDto register) {
+        if (userLoginAndRegisterRepository.existsByEmail(register.email())) {
+            throw new UserAlreadyExistException("User: " + register.email() + " already exists.");
+        }
+        String encodedPassword = passwordEncoder.encode(register.password());
+        User createUser = new User(
+                register.name(),
+                register.surname(),
+                encodedPassword,
+                register.email(),
+                false,
+                Set.of(Role.USER)
+        );
+
+        User savedUser = userLoginAndRegisterRepository.save(createUser);
+        log.info("User with email: {} created.", savedUser.getEmail());
+        return RegisterUserResponseDto.builder()
+                .message("User with email: " + savedUser.getEmail() + " created.")
+                .build();
+    }
+}
