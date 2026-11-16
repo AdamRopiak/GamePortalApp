@@ -3,10 +3,11 @@ package com.gameportalapp.domain.userregister;
 import com.gameportalapp.domain.userregister.dto.RegisterUserRequestDto;
 import com.gameportalapp.domain.userregister.dto.RegisterUserResponseDto;
 import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 
-import java.util.Set;
 
 @AllArgsConstructor
+@Service
 public class UserRegisterFacade {
 
     private final UserRegisterService userRegisterService;
