@@ -6,12 +6,14 @@ import com.gameportalapp.infrastructure.usersecurity.Role;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import java.util.Set;
 
 @AllArgsConstructor
 @Log4j2
-public class UserRegisterService {
+@Service
+class UserRegisterService {
 
     private final UserRegisterRepository userLoginAndRegisterRepository;
     private final PasswordEncoder passwordEncoder;
