@@ -16,7 +16,7 @@ class UserRegisterFacadeTest {
     private final UserRegisterRepository userRepository = new InMemoryUserRegisterRepository();
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-    private final UserRegisterFacade facade = new UserRegisterFacade(userRepository, passwordEncoder);
+    private final UserRegisterFacade facade = new UserRegisterFacade(new UserRegisterService(userRepository, passwordEncoder));
 
     @Test
     public void should_register_new_user_in_database(){
