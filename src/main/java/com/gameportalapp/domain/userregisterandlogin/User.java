@@ -1,4 +1,4 @@
-package com.gameportalapp.domain.userregister;
+package com.gameportalapp.domain.userregisterandlogin;
 
 import com.gameportalapp.infrastructure.usersecurity.Role;
 import jakarta.persistence.*;

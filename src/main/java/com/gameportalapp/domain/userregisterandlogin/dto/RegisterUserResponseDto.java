@@ -1,4 +1,4 @@
-package com.gameportalapp.domain.userregister.dto;
+package com.gameportalapp.domain.userregisterandlogin.dto;
 
 import lombok.Builder;
 

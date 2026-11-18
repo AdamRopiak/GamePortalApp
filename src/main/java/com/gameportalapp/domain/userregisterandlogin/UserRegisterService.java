@@ -1,7 +1,7 @@
-package com.gameportalapp.domain.userregister;
+package com.gameportalapp.domain.userregisterandlogin;
 
-import com.gameportalapp.domain.userregister.dto.RegisterUserRequestDto;
-import com.gameportalapp.domain.userregister.dto.RegisterUserResponseDto;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserRequestDto;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserResponseDto;
 import com.gameportalapp.infrastructure.usersecurity.Role;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -15,7 +15,7 @@ import java.util.Set;
 @Service
 class UserRegisterService {
 
-    private final UserRegisterRepository userLoginAndRegisterRepository;
+    private final UserRegisterAndLoginRepository userLoginAndRegisterRepository;
     private final PasswordEncoder passwordEncoder;
 
     public RegisterUserResponseDto registerNewUser(RegisterUserRequestDto register) {
