@@ -20,9 +20,13 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class JwtTokenGenerator {
 
+    public static final String USER_ID_CLAIM = "userId";
+    public static final String ROLES_CLAIM = "roles";
+
     private final AuthenticationManager authenticationManager;
     private final Clock clock;
     private final JwtConfigurationProperties jwtConfigurationProperties;
+
 
     public String authenticateAndGenerateToken(LoginRequestDto loginRequestDto) {
         UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(loginRequestDto.userName(), loginRequestDto.password());
@@ -33,13 +37,15 @@ public class JwtTokenGenerator {
                 .toList();
         Instant issuedAt = LocalDateTime.now(clock).toInstant(ZoneOffset.UTC);
         Instant expiredAt = issuedAt.plus(Duration.ofMinutes(jwtConfigurationProperties.expirationMinutes()));
+        String issuer = jwtConfigurationProperties.issuer();
+        Algorithm algorithm = Algorithm.HMAC256(jwtConfigurationProperties.secret());
         return JWT.create()
                 .withSubject(securityUser.getUsername())
-                .withClaim("userId", securityUser.getUserId())
-                .withClaim("roles", roleList)
+                .withClaim(USER_ID_CLAIM, securityUser.getUserId())
+                .withClaim(ROLES_CLAIM, roleList)
                 .withIssuedAt(issuedAt)
                 .withExpiresAt(expiredAt)
-                .withIssuer(jwtConfigurationProperties.issuer())
-                .sign(Algorithm.HMAC256(jwtConfigurationProperties.secret()));
+                .withIssuer(issuer)
+                .sign(algorithm);
     }
 }
