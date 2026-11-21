@@ -1,6 +1,7 @@
 package com.gameportalapp.infrastructure.security;
 
 import com.gameportalapp.domain.userregisterandlogin.UserRegisterAndLoginRepository;
+import com.gameportalapp.infrastructure.security.jwt.JwtAuthTokenFilter;
 import com.gameportalapp.infrastructure.usersecurity.SecurityUser;
 import com.gameportalapp.infrastructure.usersecurity.UserSecurityService;
 import org.springframework.context.annotation.Bean;
@@ -16,6 +17,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -35,8 +37,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, JwtAuthTokenFilter jwtAuthTokenFilter) throws Exception {
         httpSecurity.cors(AbstractHttpConfigurer::disable);
+        httpSecurity.addFilterAfter(jwtAuthTokenFilter, UsernamePasswordAuthenticationFilter.class);
         httpSecurity.csrf(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)

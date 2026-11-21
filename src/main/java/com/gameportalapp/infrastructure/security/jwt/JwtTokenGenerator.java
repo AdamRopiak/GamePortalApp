@@ -2,19 +2,20 @@ package com.gameportalapp.infrastructure.security.jwt;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.interfaces.RSAKeyProvider;
 import com.gameportalapp.infrastructure.security.jwt.dto.LoginRequestDto;
 import com.gameportalapp.infrastructure.usersecurity.SecurityUser;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
+import java.security.NoSuchAlgorithmException;
+import java.security.interfaces.RSAPrivateKey;
 import java.time.*;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -26,6 +27,7 @@ public class JwtTokenGenerator {
     private final AuthenticationManager authenticationManager;
     private final Clock clock;
     private final JwtConfigurationProperties jwtConfigurationProperties;
+    private final JwtKeyPairConfig jwtKeyPairConfig;
 
 
     public String authenticateAndGenerateToken(LoginRequestDto loginRequestDto) {
@@ -38,7 +40,12 @@ public class JwtTokenGenerator {
         Instant issuedAt = LocalDateTime.now(clock).toInstant(ZoneOffset.UTC);
         Instant expiredAt = issuedAt.plus(Duration.ofMinutes(jwtConfigurationProperties.expirationMinutes()));
         String issuer = jwtConfigurationProperties.issuer();
-        Algorithm algorithm = Algorithm.HMAC256(jwtConfigurationProperties.secret());
+        Algorithm algorithm = null;
+        try {
+            algorithm = Algorithm.RSA256(null, (RSAPrivateKey) jwtKeyPairConfig.keyPair().getPrivate());
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
         return JWT.create()
                 .withSubject(securityUser.getUsername())
                 .withClaim(USER_ID_CLAIM, securityUser.getUserId())
