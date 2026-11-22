@@ -2,8 +2,7 @@ package com.gameportalapp.infrastructure.security.jwt;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
-import com.auth0.jwt.interfaces.RSAKeyProvider;
-import com.gameportalapp.infrastructure.security.jwt.dto.LoginRequestDto;
+import com.gameportalapp.infrastructure.security.logincontroller.dto.LoginRequestDto;
 import com.gameportalapp.infrastructure.usersecurity.SecurityUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;

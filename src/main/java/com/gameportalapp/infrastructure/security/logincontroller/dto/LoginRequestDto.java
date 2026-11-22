@@ -1,4 +1,4 @@
-package com.gameportalapp.infrastructure.security.jwt.dto;
+package com.gameportalapp.infrastructure.security.logincontroller.dto;
 
 import lombok.Builder;
 
