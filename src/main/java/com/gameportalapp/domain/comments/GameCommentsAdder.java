@@ -12,12 +12,12 @@ class GameCommentsAdder {
     private final GameCommentsRepository gameCommentsRepository;
     private final GameApplicationFacade gameApplicationFacade;
 
-    public GameCommentResponseDto addComment(Long gameId, GameCommentRequestDto requestDto){
+    public GameCommentResponseDto addComment(Long gameId, Long userId,GameCommentRequestDto requestDto){
         boolean checkIfGameExists = gameApplicationFacade.checkIfGameExists(gameId);
         if(!checkIfGameExists){
             throw new GameNotFoundException("Game with id: " + gameId + " does not exists!");
         }
-        GameComments gameComments = gameCommentsRepository.save(new GameComments(requestDto.comment(), requestDto.userId(), gameId));
+        GameComments gameComments = gameCommentsRepository.save(new GameComments(requestDto.comment(), userId, gameId));
         return GameCommentResponseDto.builder()
                 .comment(gameComments.getComment())
                 .gameId(gameComments.getGameId())

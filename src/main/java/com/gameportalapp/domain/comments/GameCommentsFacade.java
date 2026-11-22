@@ -17,8 +17,8 @@ public class GameCommentsFacade {
     private final GameCommentsAdder commentsAdder;
     private final GameCommentsReceiver gameCommentsReceiver;
 
-   public GameCommentResponseDto addComment(Long gameId,GameCommentRequestDto requestDto){
-       return commentsAdder.addComment(gameId, requestDto);
+   public GameCommentResponseDto addComment(Long gameId, Long userId,GameCommentRequestDto requestDto){
+       return commentsAdder.addComment(gameId, userId,requestDto);
    }
 
    public List<GameCommentDisplayDto> findCommentsByGameId(Long gameId){

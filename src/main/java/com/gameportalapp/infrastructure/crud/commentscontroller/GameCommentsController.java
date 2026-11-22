@@ -5,9 +5,12 @@ import com.gameportalapp.domain.comments.dto.GameCommentDisplayDto;
 import com.gameportalapp.domain.comments.dto.GameCommentRequestDto;
 import com.gameportalapp.infrastructure.crud.commentscontroller.dto.GameCommentsDto;
 import com.gameportalapp.infrastructure.crud.commentscontroller.dto.GameCommentResponseDto;
+import com.gameportalapp.infrastructure.security.jwt.dto.JwtAuthenticatedUser;
+import com.gameportalapp.infrastructure.usersecurity.SecurityUser;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,10 +29,11 @@ public class GameCommentsController {
         return ResponseEntity.ok(gameCommentsDto);
     }
 
-    @PostMapping("/{gameId}")
+    @PostMapping("/{gameId}/comments")
     public ResponseEntity<GameCommentResponseDto> addCommentToTheGame(@PathVariable Long gameId,
-                                                                      @RequestBody GameCommentRequestDto gameCommentRequestDto){
-        gameCommentsFacade.addComment(gameId, gameCommentRequestDto);
+                                                                      @RequestBody GameCommentRequestDto gameCommentRequestDto,
+                                                                      @AuthenticationPrincipal JwtAuthenticatedUser jwtAuthenticatedUser) {
+        gameCommentsFacade.addComment(gameId, jwtAuthenticatedUser.userId(), gameCommentRequestDto);
         GameCommentResponseDto responseDto = new GameCommentResponseDto("Comment added.", HttpStatus.CREATED);
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
     }
