@@ -4,6 +4,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import com.gameportalapp.infrastructure.security.jwt.dto.JwtAuthenticatedUser;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -38,14 +39,19 @@ public class JwtAuthTokenFilter extends OncePerRequestFilter {
             JWTVerifier jwtVerifier = JWT.require(Algorithm.RSA256((RSAPublicKey) jwtKeyPairConfig.keyPair().getPublic(), null)).build();
             String token = authorizationHeader.substring(7);
             DecodedJWT decodedJWT = jwtVerifier.verify(token);
-            String login = decodedJWT.getSubject();
+            String decodedLogin = decodedJWT.getSubject();
+            Long decodedUserId = decodedJWT.getClaim("userId").asLong();
+            JwtAuthenticatedUser userDetail = JwtAuthenticatedUser.builder()
+                    .email(decodedLogin)
+                    .userId(decodedUserId)
+                    .build();
             List<SimpleGrantedAuthority> roles = decodedJWT.getClaim("roles")
                     .asList(String.class)
                     .stream()
                     .map(SimpleGrantedAuthority::new)
                     .toList();
 
-            UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(login, null, roles);
+            UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(userDetail, null, roles);
             SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
             filterChain.doFilter(request, response);
         } catch (NoSuchAlgorithmException e) {

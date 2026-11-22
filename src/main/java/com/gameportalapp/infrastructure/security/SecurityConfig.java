@@ -49,10 +49,12 @@ public class SecurityConfig {
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers("/webjars/**").permitAll()
                         .requestMatchers("/swagger-resources/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/register/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/login/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/game/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/register/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/comments/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/comments/**").hasRole("USER")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
