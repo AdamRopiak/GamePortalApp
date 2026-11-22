@@ -1,11 +1,12 @@
-package com.gameportalapp.domain.userregister;
+package com.gameportalapp.domain.userregisterandlogin;
 
 
 
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class InMemoryUserRegisterRepository implements UserRegisterRepository {
+public class InMemoryUserRegisterRepository implements UserRegisterAndLoginRepository {
     ConcurrentHashMap<Long, User> db = new ConcurrentHashMap<>();
     AtomicInteger index = new AtomicInteger(1);
 
@@ -23,7 +24,7 @@ public class InMemoryUserRegisterRepository implements UserRegisterRepository {
     }
 
     @Override
-    public User findByEmail(String email) {
+    public Optional<User> findByEmail(String email) {
         return null;
     }
 

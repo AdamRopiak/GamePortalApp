@@ -1,8 +1,8 @@
 package com.gameportalapp.infrastructure.crud.userregistercontroller;
 
-import com.gameportalapp.domain.userregister.UserRegisterFacade;
-import com.gameportalapp.domain.userregister.dto.RegisterUserRequestDto;
-import com.gameportalapp.domain.userregister.dto.RegisterUserResponseDto;
+import com.gameportalapp.domain.userregisterandlogin.UserRegisterFacade;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserRequestDto;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserResponseDto;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

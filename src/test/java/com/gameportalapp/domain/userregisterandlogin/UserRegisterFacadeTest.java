@@ -1,19 +1,16 @@
-package com.gameportalapp.domain.userregister;
+package com.gameportalapp.domain.userregisterandlogin;
 
-import com.gameportalapp.domain.userregister.dto.RegisterUserRequestDto;
-import com.gameportalapp.domain.userregister.dto.RegisterUserResponseDto;
-import com.gameportalapp.infrastructure.usersecurity.Role;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserRequestDto;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserResponseDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
-import java.util.Set;
-
 class UserRegisterFacadeTest {
 
-    private final UserRegisterRepository userRepository = new InMemoryUserRegisterRepository();
+    private final UserRegisterAndLoginRepository userRepository = new InMemoryUserRegisterRepository();
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     private final UserRegisterFacade facade = new UserRegisterFacade(new UserRegisterService(userRepository, passwordEncoder));

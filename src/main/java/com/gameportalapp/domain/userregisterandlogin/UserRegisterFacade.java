@@ -1,7 +1,7 @@
-package com.gameportalapp.domain.userregister;
+package com.gameportalapp.domain.userregisterandlogin;
 
-import com.gameportalapp.domain.userregister.dto.RegisterUserRequestDto;
-import com.gameportalapp.domain.userregister.dto.RegisterUserResponseDto;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserRequestDto;
+import com.gameportalapp.domain.userregisterandlogin.dto.RegisterUserResponseDto;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
