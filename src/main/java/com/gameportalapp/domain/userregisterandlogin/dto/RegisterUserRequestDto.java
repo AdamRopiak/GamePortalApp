@@ -9,6 +9,6 @@ public record RegisterUserRequestDto(
         String surname,
         String password,
         String email,
-        boolean isEnabled
+        String nickname
 ) {
 }

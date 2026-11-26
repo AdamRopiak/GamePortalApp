@@ -53,8 +53,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/login/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/game/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/comments/**").hasRole("USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/comments/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/comments/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/comments/**").hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS));

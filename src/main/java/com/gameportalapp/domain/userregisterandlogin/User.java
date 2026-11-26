@@ -16,11 +16,12 @@ public class User {
     public User() {
     }
 
-    public User(String name, String surname, String password, String email, boolean isEnabled, Set<Role> roles) {
+    public User(String name, String surname, String password, String email, String nickname, boolean isEnabled, Set<Role> roles) {
         this.name = name;
         this.surname = surname;
         this.password = password;
         this.email = email;
+        this.nickname = nickname;
         this.isEnabled = isEnabled;
         this.roles = roles;
     }
@@ -34,11 +35,13 @@ public class User {
     @Id
     @Column(name="user_id", unique=true, nullable=false)
     private Long userId;
+    @Column(unique = true, nullable = false)
+    private String email;
+    @Column(unique = true, nullable = false)
+    private String nickname;
     private String name;
     private String surname;
     private String password;
-    @Column(unique = true, nullable = false)
-    private String email;
     private boolean isEnabled;
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(

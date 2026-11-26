@@ -28,7 +28,8 @@ class UserRegisterService {
                 register.surname(),
                 encodedPassword,
                 register.email(),
-                false,
+                register.nickname(),
+                true,
                 Set.of(Role.USER)
         );
 

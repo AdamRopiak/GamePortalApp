@@ -24,7 +24,7 @@ class UserRegisterFacadeTest {
                 .name("Test")
                 .surname("Test")
                 .password(testPassword)
-                .isEnabled(false)
+                .nickname("testUser")
                 .build();
         //when
         RegisterUserResponseDto registerUserResponseDto = facade.registerNewUser(requestDto);
@@ -41,7 +41,7 @@ class UserRegisterFacadeTest {
                 .name("Test")
                 .surname("Test")
                 .password(testPassword)
-                .isEnabled(false)
+                .nickname("testUser")
                 .build();
         facade.registerNewUser(requestDtoOne);
         RegisterUserRequestDto requestDtoTwo = RegisterUserRequestDto.builder()
@@ -49,7 +49,7 @@ class UserRegisterFacadeTest {
                 .name("Test2")
                 .surname("Test2")
                 .password(testPassword)
-                .isEnabled(false)
+                .nickname("testUser")
                 .build();
         //when
         Throwable throwable = catchThrowable(() -> facade.registerNewUser(requestDtoTwo));
