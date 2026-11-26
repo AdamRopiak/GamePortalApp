@@ -4,7 +4,7 @@ import lombok.Builder;
 
 @Builder
 public record GameCommentDisplayDto(
-        Long userId,
+        String username,
         Long gameId,
         String comment
 ) {

@@ -13,17 +13,7 @@ import java.util.stream.Collectors;
 public class GameCommentsReceiver {
     private final GameCommentsRepository gameCommentsRepository;
 
-    public List<GameCommentDisplayDto> findCommentsByGameId(Long gameId){
-        List<GameComments> commentsByGameId = gameCommentsRepository.findCommentsByGameId(gameId);
-        if(commentsByGameId == null) {
-            return new ArrayList<>();
-        }
-        return commentsByGameId.stream()
-                .map(gameComment -> new GameCommentDisplayDto(
-                        gameComment.getUserId(),
-                        gameId,
-                        gameComment.getComment()
-                ))
-                .collect(Collectors.toCollection(ArrayList::new));
+    public List<GameCommentDisplayDto> findCommentsByGameId(Long gameId) {
+        return gameCommentsRepository.findCommentDisplaysByGameId(gameId);
     }
 }
