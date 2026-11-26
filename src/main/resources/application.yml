@@ -22,3 +22,9 @@ auth:
     issuer: "GameApplicationApp"
     expirationMinutes: 20
     secret: ${JWT_SECRET}
+admin:
+  properties:
+    adminEmail: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
+    nickname: ${ADMIN_NICKNAME}
+    name: ${ADMIN_NAME}
