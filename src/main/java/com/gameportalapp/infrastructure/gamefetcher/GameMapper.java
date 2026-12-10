@@ -5,16 +5,21 @@ import com.gameportalapp.infrastructure.gamefetcher.dto.SavedGamesResponseDto;
 
 import java.util.List;
 
+import static com.gameportalapp.infrastructure.util.HtmlTagClean.cleanHtmlDescription;
+
 class GameMapper {
 
+
     static GameEntity mapFromGameFetcherDetailsDtoToGameEntity(GameFetcherDetailsResponseDto gameFetcherDetailsResponseDto){
+        String cleanedDescription = cleanHtmlDescription(gameFetcherDetailsResponseDto.description());
+        String cleanedShortDescription = cleanHtmlDescription(gameFetcherDetailsResponseDto.shortDescription());
         GameEntity game = new GameEntity();
                 game.setExternalGameId(gameFetcherDetailsResponseDto.id());
                 game.setProfileUrl(gameFetcherDetailsResponseDto.profileUrl());
                 game.setGameName(gameFetcherDetailsResponseDto.title());
                 game.setThumbnail(gameFetcherDetailsResponseDto.thumbnail());
-                game.setShortDescription(gameFetcherDetailsResponseDto.description());
-                game.setDescription(gameFetcherDetailsResponseDto.description());
+                game.setShortDescription(cleanedShortDescription);
+                game.setDescription(cleanedDescription);
                 game.setGameUrl(gameFetcherDetailsResponseDto.gameUrl());
                 game.setGenre(gameFetcherDetailsResponseDto.genre());
                 game.setPlatform(gameFetcherDetailsResponseDto.platform());

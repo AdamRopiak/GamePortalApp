@@ -13,6 +13,7 @@ public record GameFetcherDetailsResponseDto(
         Long id,
         String title,
         String thumbnail,
+        @JsonProperty("short_description")
         String shortDescription,
         String description,
         @JsonProperty("game_url")
