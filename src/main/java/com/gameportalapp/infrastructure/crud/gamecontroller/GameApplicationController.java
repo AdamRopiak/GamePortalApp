@@ -7,10 +7,7 @@ import com.gameportalapp.infrastructure.crud.gamecontroller.dto.response.GetAllG
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,8 +18,10 @@ public class GameApplicationController {
     private final GameApplicationFacade gameApplicationFacade;
 
     @GetMapping
-    public ResponseEntity<GetAllGamesResponseDto> getAllGames(Pageable pageable) {
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(pageable);
+    public ResponseEntity<GetAllGamesResponseDto> getAllGames(
+            @RequestParam(required = false) String search,
+            Pageable pageable) {
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(search, pageable);
         GetAllGamesResponseDto getAllGamesResponseDto = GameControllerMapper.mapFromListOfGamesInfoDtoToGetAllGamesResponseDto(allGames);
         return ResponseEntity.ok(getAllGamesResponseDto);
     }

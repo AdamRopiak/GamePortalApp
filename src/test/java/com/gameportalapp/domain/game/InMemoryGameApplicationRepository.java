@@ -47,4 +47,25 @@ public class InMemoryGameApplicationRepository implements GameApplicationReposit
         db.remove(id);
     }
 
+    @Override
+    public List<Game> findByGameNameContainingIgnoreCase(String gameName, Pageable pageable) {
+        if (gameName == null || gameName.isBlank()) {
+            return findAll(pageable);
+        }
+
+        String normalizedQuery = gameName.trim().toLowerCase();
+
+        var stream = db.values()
+                .stream()
+                .filter(g -> g.getGameName() != null && g.getGameName().toLowerCase().contains(normalizedQuery));
+
+        if (pageable != null && pageable.isPaged()) {
+            stream = stream
+                    .skip(pageable.getOffset())
+                    .limit(pageable.getPageSize());
+        }
+
+        return stream.toList();
+    }
+
 }

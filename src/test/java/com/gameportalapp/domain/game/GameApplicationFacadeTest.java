@@ -70,7 +70,7 @@ class GameApplicationFacadeTest {
         gameApplicationFacade.saveGame(saveGameRequestDtoOne);
         gameApplicationFacade.saveGame(saveGameRequestDtoTwo);
         //when
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(Pageable.unpaged());
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames("",Pageable.unpaged());
         //then
         assertThat(allGames.size()).isEqualTo(2);
 
@@ -113,7 +113,7 @@ class GameApplicationFacadeTest {
         SaveGameResponseDto saveGameResponseDto = gameApplicationFacade.saveGame(saveGameRequestDtoOne);
         //when
         gameApplicationFacade.deleteGameById(saveGameResponseDto.id());
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(Pageable.unpaged());
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames("",Pageable.unpaged());
         //then
         assertThat(allGames.size()).isEqualTo(0);
     }
@@ -181,6 +181,28 @@ class GameApplicationFacadeTest {
         assertThat(gameById.platform()).isNull();
         assertThat(gameById.minimumSystemRequirements()).isNull();
         assertThat(gameById.screenshots().isEmpty());
+    }
+
+    @Test
+    void should_find_game_by_game_name(){
+        //given
+        SaveGameRequestDto saveGameRequestDtoOne = new SaveGameRequestDto(
+                "www.witcher.com","Witcher 3", "thumbnail.jpg", "Short Description", "Long Description", "www.witcher.com",
+                "RPG", "Windows", "CD Project", LocalDate.of(2025, 9, 10),
+                systemRequirments, screenShots
+        );
+        SaveGameRequestDto saveGameRequestDtoTwo = new SaveGameRequestDto("www.cyberpunk.com", "CyberPunk 2077", "thumbnail.jpg2", "Short Description 2",
+                "Long Description 2", "www.cyberpunk.com","RPG", "Windows", "CD Project", LocalDate.of(2024, 10, 11),
+                systemRequirments, screenShots);
+        gameApplicationFacade.saveGame(saveGameRequestDtoOne);
+        gameApplicationFacade.saveGame(saveGameRequestDtoTwo);
+
+        //when
+        List<ListOfGamesInfoDto> searchedGame = gameApplicationFacade.findAllGames("CyberPunk 2077", Pageable.unpaged());
+
+        //then
+        assertThat(searchedGame.size()).isEqualTo(1);
+        assertThat(searchedGame.get(0).title()).isEqualTo("CyberPunk 2077");
     }
 
 }
