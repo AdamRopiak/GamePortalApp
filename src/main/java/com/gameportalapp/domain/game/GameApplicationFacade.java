@@ -25,8 +25,8 @@ public class GameApplicationFacade {
          return gameAdder.saveGame(saveGameRequestDto);
     }
 
-    public List<ListOfGamesInfoDto> findAllGames(Pageable pageable){
-        return gameReceiver.findAllGames(pageable);
+    public List<ListOfGamesInfoDto> findAllGames(String search, Pageable pageable){
+        return gameReceiver.findAllGames(search, pageable);
     }
 
     public boolean exitsById(Long id) {

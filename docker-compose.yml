@@ -1,0 +1,24 @@
+services:
+  gameapdb:
+    image: postgres:15
+    container_name: gameappdb
+    restart: always
+    ports:
+      - "54321:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+  gameportal:
+    container_name: gameportal
+    #build: .
+    image: 241765568072.dkr.ecr.eu-central-1.amazonaws.com/gameportallapp:latest
+    restart: always
+    ports:
+      - '8080:8080'
+    environment:
+      POSTGRES_HOST: gameappdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+      POSTGRES_PORT: 54321

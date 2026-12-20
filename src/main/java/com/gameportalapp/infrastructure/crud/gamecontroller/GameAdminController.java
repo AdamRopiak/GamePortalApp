@@ -35,8 +35,10 @@ public class GameAdminController {
     }
 
     @GetMapping
-    public ResponseEntity<GetAllGamesResponseDto> getAllGames(Pageable pageable) {
-        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(pageable);
+    public ResponseEntity<GetAllGamesResponseDto> getAllGames(
+            @RequestParam(required = false) String search,
+            Pageable pageable) {
+        List<ListOfGamesInfoDto> allGames = gameApplicationFacade.findAllGames(search, pageable);
         GetAllGamesResponseDto getAllGamesResponseDto = GameControllerMapper.mapFromListOfGamesInfoDtoToGetAllGamesResponseDto(allGames);
         return ResponseEntity.ok(getAllGamesResponseDto);
     }

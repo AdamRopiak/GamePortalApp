@@ -19,4 +19,5 @@ interface GameApplicationRepository extends Repository<Game, Long> {
 
     void deleteGameByGameId(Long id);
 
+    List<Game> findByGameNameContainingIgnoreCase(String gameName, Pageable pageable);
 }

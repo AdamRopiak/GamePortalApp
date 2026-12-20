@@ -13,9 +13,12 @@ import java.util.List;
 class GameReceiver {
     private  final GameApplicationRepository gameApplicationRepository;
 
-    List<ListOfGamesInfoDto> findAllGames(Pageable pageable){
-        return gameApplicationRepository.findAll(pageable)
-                .stream()
+    List<ListOfGamesInfoDto> findAllGames(String search, Pageable pageable){
+        List<Game> games = (search == null || search.isBlank())
+                ? gameApplicationRepository.findAll(pageable)
+                : gameApplicationRepository.findByGameNameContainingIgnoreCase(search.trim(), pageable);
+
+        return games.stream()
                 .map(GameMapper::mapFromGameToListOfGamesInfoDto)
                 .toList();
     }
