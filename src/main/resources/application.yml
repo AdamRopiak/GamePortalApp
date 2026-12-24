@@ -1,6 +1,6 @@
 spring:
   application:
-    name: GamePortalGame
+    name: GamePortalApp
   datasource:
     url: jdbc:postgresql://localhost:54321/postgres
     username: user
